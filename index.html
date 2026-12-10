@@ -1525,7 +1525,7 @@ function viewOptions(step){
       <span class="fimg"><img src="${A}${o.img}" alt="" loading="eager"><span class="tick" aria-hidden="true">✓</span></span>
       <span class="fmeta"><span class="fname">${esc(o.name)}</span><span class="frate">${esc(optLabel(step,o))}</span></span>
     </button>`).join('');
-    return `${headHtml(step)}<div class="tgrid" role="group" aria-label="${esc(step.title)}">${tiles}</div>${step.id==='lighting' ? lightChart() : ''}`;
+    return `${headHtml(step)}<div class="tgrid" role="group" aria-label="${esc(step.title)}">${tiles}${step.id==='lighting' ? lightChart() : ''}</div>`;
   }
   return `${headHtml(step)}<div class="grid" style="--c:${step.c||3};--cm:${step.cm||1};--rh:${step.rh||300}px;--rhm:${step.rhm||150}px">${step.opts.map((o,i)=>optionCard(step,o,i)).join('')}</div>`;
 }
@@ -1636,17 +1636,45 @@ function feedbackHtml(){
     <p class="fb-status${state.sent ? ' ok' : ''}">${esc(deliveryText())}</p>
   </section>`;
 }
+const MEET_SLOTS = ['10:00','11:30','13:00','15:00','16:30','18:00'];
+function meetState(){ state.meet = Object.assign({ mode:'virtual', date:'', time:'', city:'Gurugram', confirmed:false }, state.meet || {}); return state.meet; }
+function meetLabel(){
+  const m=meetState();
+  return m.confirmed && m.date && m.time ? `✓ ${new Date(m.date+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})} · ${m.time}` : 'Virtual or at the centre';
+}
+function meetingCard(){
+  const m=meetState();
+  return `<div class="mc open" id="meetCard">
+    <button class="mc-top" type="button" data-act="meet-toggle" aria-expanded="true"><span class="mc-head"><span class="mc-title">Meet your designer</span><span class="mc-sub${m.confirmed?' is-booked':''}">${meetLabel()}</span></span><span class="mc-chev" aria-hidden="true"></span></button>
+    <div class="mc-body">
+      <div class="mc-modes"><button type="button" class="mc-mode${m.mode==='virtual'?' on':''}" data-act="meet-mode" data-mode="virtual"><b>Virtual meet</b><i>Video call, 30 minutes</i></button><button type="button" class="mc-mode${m.mode==='centre'?' on':''}" data-act="meet-mode" data-mode="centre"><b>Experience centre</b><i>See and touch the material</i></button></div>
+      <label class="mc-type">Preferred date<input type="date" data-act="meet-date" value="${m.date}" min="${new Date().toISOString().slice(0,10)}"></label>
+      <div class="sec-head"><span>Time</span></div><div class="mc-slots">${MEET_SLOTS.map(t=>`<button type="button" class="mc-slot${m.time===t?' on':''}" data-act="meet-time" data-time="${t}" aria-pressed="${m.time===t}">${t}</button>`).join('')}</div>
+      ${m.confirmed ? `<div class="mc-done"><b>Requested</b><span>${meetLabel()}</span><button type="button" class="mc-link" data-act="meet-clear">Change</button></div>` : `<div class="mc-foot"><span class="mc-hint">${m.date && m.time ? meetLabel() : 'Pick a date, then a time'}</span><button type="button" class="mc-go" data-act="meet-confirm"${m.date&&m.time?'':' disabled'}>Confirm</button></div>`}
+    </div></div>`;
+}
+const EDIT_MAP={size:{title:'Wardrobe size',go:1},build:{title:'Board and finish',build:true},handle:{title:'Handles',key:'handle',opts:HANDLES},hingeBrand:{title:'Hinge brand',key:'hingeBrand',opts:HINGE_BRANDS},hinge:{title:'Hinge function',key:'hinge',opts:HINGES},lighting:{title:'Lighting',key:'lighting',opts:LIGHTING},accessories:{title:'Accessories',go:6}};
+function sheetBody(k){
+  const c=EDIT_MAP[k]; if(!c) return '';
+  if(c.go) return `<button type="button" class="sheet-opt" data-act="sheet-go" data-go="${c.go}"><span class="so-name">Open ${esc(c.title)}</span><span class="so-price">Change</span><span class="so-tick">›</span></button>`;
+  if(c.build){ const board=byId(BOARDS,state.board)||BOARDS[0]; return `<div class="sheet-sub"><span class="ss-label">Board</span></div><div class="sheet-grid">${BOARDS.map(b=>`<button type="button" class="sheet-opt${state.board===b.id?' on':''}" data-act="sheet-board" data-id="${b.id}"><span class="so-name">${esc(b.name)}</span><span class="so-price">${inr(RATES.wood[b.id].laminate)}/sq ft</span><span class="so-tick">✓</span></button>`).join('')}</div><div class="sheet-sub"><span class="ss-label">Finish</span></div><div class="sheet-grid">${FINISHES.map(f=>`<button type="button" class="sheet-opt${state.finish===f.id?' on':''}" data-act="sheet-finish" data-id="${f.id}"><span class="so-name">${esc(f.name)}</span><span class="so-price">${inr(RATES.wood[board.id][f.id])}/sq ft</span><span class="so-tick">✓</span></button>`).join('')}</div>`; }
+  return c.opts.map(o=>`<button type="button" class="sheet-opt${state[c.key]===o.id?' on':''}" data-act="sheet-pick" data-k="${c.key}" data-id="${o.id}"><span class="so-name">${esc(o.name)}</span><span class="so-price">${o.id==='soft'||o.id==='push'||o.id==='standard'?inr(RATES.hinge[o.id]||0):''}</span><span class="so-tick">✓</span></button>`).join('');
+}
+function openSheet(k){ const c=EDIT_MAP[k]; if(!c) return; $('sheetTitle').textContent=c.title; $('sheetList').innerHTML=sheetBody(k); $('sheetTotal').textContent='Quote '+inr(price().total); const sh=$('sheet'); sh.hidden=false; sh.dataset.k=k; document.body.classList.add('sheet-open'); requestAnimationFrame(()=>sh.classList.add('in')); }
+function closeSheet(){ const sh=$('sheet'); if(!sh||sh.hidden)return; sh.classList.remove('in'); document.body.classList.remove('sheet-open'); setTimeout(()=>{sh.hidden=true;},180); }
+function refreshSheet(){ const sh=$('sheet'); if(!sh||sh.hidden)return; draw(); $('sheetList').innerHTML=sheetBody(sh.dataset.k); $('sheetTotal').textContent='Quote '+inr(price().total); }
 function viewQuote(){
   if(!state.lead) return `<div class="done"><h1 tabindex="-1">Your quote is not ready yet</h1><button class="btn" type="button" data-go="7">Add your details</button></div>`;
   const q = quoteData(); const p = q.p;
   const date = new Date(state.lead.at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   const picks = [
-    ['Wardrobe', `${dims().l} × ${dims().h} ft`],
-    ['Board and finish', `${q.board.name} + ${q.finish.name}`],
-    ['Handles', q.handle.name],
-    ['Hinges', q.hingeBrand.name + ' · ' + q.hinge.name],
-    ['Lighting', q.light.name],
-    ['Accessories', [state.acc.chitOn?state.acc.chitkini+' chitkini':null,state.acc.lockOn?state.acc.lock+' door locks':null,Number(state.acc.rods)>0?state.acc.rods+' hanger rod'+(state.acc.rods===1?'':'s'):null].filter(Boolean).join(', ') || 'None']
+    ['size','Wardrobe', `${dims().l} × ${dims().h} ft`],
+    ['build','Board and finish', `${q.board.name} + ${q.finish.name}`],
+    ['handle','Handles', q.handle.name],
+    ['hingeBrand','Hinge brand', q.hingeBrand.name],
+    ['hinge','Hinge function', q.hinge.name],
+    ['lighting','Lighting', q.light.name],
+    ['accessories','Accessories', [state.acc.chitOn?state.acc.chitkini+' chitkini':null,state.acc.lockOn?state.acc.lock+' door locks':null,Number(state.acc.rods)>0?state.acc.rods+' hanger rod'+(state.acc.rods===1?'':'s'):null].filter(Boolean).join(', ') || 'None']
   ];
   const rows = q.lines.map(l => ({label:l.d, detail:`${l.q}${l.u ? ' '+l.u : ''} × ${inr(l.r)}`, amount:l.a}));
   return `<div class="qdoc">
@@ -1654,8 +1682,8 @@ function viewQuote(){
       <div class="doc-acts"><button class="btn" type="button" data-act="wa">Share on WhatsApp</button><button class="btn line" type="button" data-act="print">Save PDF</button><button class="btn line" type="button" data-act="edit">Edit choices</button></div></div>
     <section class="qcard" aria-labelledby="qTitle">
       <div class="qc-head"><div class="qc-lead"><p class="qc-eyebrow">Quote ${esc(state.lead.id)} · ${date}</p><h1 id="qTitle" tabindex="-1">Your wardrobe, priced</h1><p class="qc-sub">Indicative — material, hardware and 5% design, with a 10-year service warranty. Final quote after site measurement.</p></div>
-        <div class="qc-actions"><div class="qc-total"><b>${inr(p.total)}</b><span>indicative</span></div><button class="qc-dl" type="button" data-act="print">Download PDF</button></div></div>
-      <div class="qc-picks"><h2>What you picked</h2><dl>${picks.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
+        <div class="qc-book">${meetingCard()}</div><div class="qc-actions"><div class="qc-total"><b>${inr(p.total)}</b><span>indicative</span></div><button class="qc-dl" type="button" data-act="print">Download PDF</button></div></div>
+      <div class="qc-picks"><h2>What you picked</h2><dl>${picks.map(p=>`<div><dt>${esc(p[1])}</dt><dd>${esc(p[2])}</dd><button class="qc-edit" type="button" data-act="edit" data-k="${p[0]}">Change</button></div>`).join('')}</dl></div>
       <div class="qc-bill"><h2>The bill</h2><ul>${rows.map(r=>`<li><span>${esc(r.label)}<i>${esc(r.detail)}</i></span><b>${inr(r.amount)}</b></li>`).join('')}</ul><div class="qc-sum"><span>Carcass, hardware and accessories</span><b>${inr(p.subtotal)}</b></div><div class="qc-sum total"><span>Total, incl. 5% design</span><b>${inr(p.total)}</b></div></div>
       <div class="qc-pay">${TERMS.map(([k,f],ti)=>`<div><b>${Math.round(f*100)}%</b><span>${esc(k)}</span><i>${inr(ti===3 ? p.total - TERMS.slice(0,3).reduce((t,[,x])=>t+Math.round(p.total*x),0) : Math.round(p.total*f))}</i></div>`).join('')}</div>
       <p class="qc-note">Final figures confirmed after site measurement.${state.plan ? ' Floor plan referenced: '+esc(state.plan.name)+'.' : ''}</p>
@@ -1812,7 +1840,13 @@ stage.addEventListener('click', e => {
   else if(a === 'send') sendLead();
   else if(a === 'reset'){ if(planUrl) URL.revokeObjectURL(planUrl); planUrl = ''; transition(() => { state = fresh(); }, -1); }
   else if(a === 'back') go(state.step - 1);
-  else if(a === 'edit') go(1);
+  else if(a === 'edit') openSheet(act.dataset.k);
+  else if(a === 'meet-toggle'){ const c=act.closest('.mc'); if(c){const o=c.classList.toggle('open'); act.setAttribute('aria-expanded',o); meetState().open=o; save();} }
+  else if(a === 'meet-mode'){ const m=meetState(); m.mode=act.dataset.mode; m.confirmed=false; save(); draw(); }
+  else if(a === 'meet-date'){ const m=meetState(); m.date=act.value; m.confirmed=false; save(); draw(); }
+  else if(a === 'meet-time'){ const m=meetState(); m.time=act.dataset.time; m.confirmed=false; save(); draw(); }
+  else if(a === 'meet-confirm'){ const m=meetState(); m.confirmed=true; m.open=false; save(); draw(); }
+  else if(a === 'meet-clear'){ const m=meetState(); m.confirmed=false; save(); draw(); }
   else if(a === 'pick-plan') $('planInput').click();
   else if(a === 'remove-plan'){ if(planUrl) URL.revokeObjectURL(planUrl); planUrl = ''; state.plan = null; state.planError = ''; draw(); }
   else if(a === 'clear-leads'){ if(confirm('Clear all saved leads on this device?')){ localStorage.removeItem(LEADS); drawLeads(); } }
@@ -1828,6 +1862,7 @@ stage.addEventListener('input', e => {
   }
 });
 stage.addEventListener('change', e => {
+  if(e.target.dataset.act === 'meet-date'){ const m=meetState(); m.date=e.target.value; m.confirmed=false; save(); draw(); return; }
   if(e.target.dataset.dim){ const k = e.target.dataset.dim; state[k] = String(half(e.target.value)); save(); updateSize(true); updateBar(); }
   if(e.target.id !== 'planInput') return;
   const f = e.target.files && e.target.files[0]; if(!f) return;
@@ -1934,6 +1969,15 @@ function whatsapp(){
   window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
 }
 
+document.getElementById('sheet').addEventListener('click', e => {
+  if(e.target===$('sheet')){ closeSheet(); return; }
+  const el=e.target.closest('[data-act]'); if(!el) return; const a=el.dataset.act;
+  if(a==='close-sheet') closeSheet();
+  else if(a==='sheet-go'){ closeSheet(); go(Number(el.dataset.go)); }
+  else if(a==='sheet-pick'){ state[el.dataset.k]=el.dataset.id; save(); refreshSheet(); }
+  else if(a==='sheet-board'){ state.board=el.dataset.id; save(); refreshSheet(); }
+  else if(a==='sheet-finish'){ state.finish=el.dataset.id; save(); refreshSheet(); }
+});
 if(/[?&]leads=1/.test(location.search)) drawLeads();
 else draw();
 
