@@ -1250,6 +1250,7 @@ html body .photo-view .pv-close{position:absolute;top:calc(14px + env(safe-area-
 @media print{.fb,.doc-top,.doc-foot{display:none!important}.qcard{border:0;box-shadow:none;padding:0}.qc-dl{display:none!important}.qc-pay{break-inside:avoid}.qc-bill li{break-inside:avoid}}
 
 .acc-card{display:flex;flex-direction:column;gap:8px;padding:14px;background:#fff;border:1px solid var(--line2);border-radius:16px}.acc-card.on{border-color:var(--accent);background:var(--accent-bg)}.acc-pick{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:0;color:var(--ink);font:inherit}.acc-pick.static{cursor:default}.acc-ico img{width:52px;height:52px;object-fit:cover;border-radius:10px;border:1px solid var(--line2)}.acc-copy h3{font-family:var(--serif);font-size:18px;margin:0 0 2px;font-weight:500}.acc-copy p{font-size:11.5px;line-height:1.35;color:var(--muted);margin:0}.acc-copy .pr{font-size:12px;color:var(--accent-d);font-weight:600}.acc-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.acc-row .lbl{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}.acc-total{font-size:12px;color:var(--ink2)}@media(max-width:640px){.acc-grid{grid-template-columns:1fr!important}}
+.acc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.acc-card{display:flex;flex-direction:column;padding:0;overflow:hidden;background:#fff;border:1px solid var(--line2);border-radius:16px}.acc-card.on{border-color:var(--accent);box-shadow:0 14px 28px -22px rgba(196,112,138,.7)}.acc-media{display:block;position:relative;width:100%;aspect-ratio:4/3;border:0;padding:0;background:var(--frame);overflow:hidden;cursor:pointer}.acc-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}.acc-card:hover .acc-media img{transform:scale(1.035)}.acc-state{position:absolute;top:9px;right:9px;background:#fff;color:var(--accent-d);border-radius:999px;padding:4px 9px;font-size:10px;font-weight:600;letter-spacing:.4px}.acc-card.on .acc-state{background:var(--accent);color:#fff}.acc-body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:4px}.acc-body h3{font-family:var(--serif);font-size:19px;font-weight:500;margin:0}.acc-body p{font-size:11.5px;line-height:1.4;color:var(--muted);margin:0;min-height:32px}.acc-body .pr{font-size:12.5px;color:var(--accent-d);font-weight:600}.acc-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.acc-row .lbl{font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}.acc-total{font-size:11.5px;color:var(--ink2)}@media(max-width:640px){.acc-grid{grid-template-columns:1fr!important;gap:12px}.acc-media{aspect-ratio:16/9}.acc-body p{min-height:0}}
 </style>
 </head>
 <body>
@@ -1502,13 +1503,29 @@ function viewHinges(step){
   const fnTiles = HINGES.map(o => `<button type="button" class="fcard${state.hinge===o.id?' on':''}" data-hfn="${o.id}" aria-pressed="${state.hinge===o.id}"><span class="fimg"><img src="${A}${o.img}" alt=""><span class="tick" aria-hidden="true">✓</span></span><span class="fmeta"><span class="fname">${esc(o.name)}</span><span class="frate">${inr(RATES.hinge[o.id])} / hinge</span></span></button>`).join('');
   return `${headHtml(step)}<div class="sec-head"><span>Brand</span></div><div class="tgrid">${brandTiles}</div><div class="sec-head"><span>Function</span></div><div class="tgrid">${fnTiles}</div>`;
 }
+const LIGHT_FEATURES = [
+  ['Internal',  ['elite', 'premium', 'standard']],
+  ['External',  ['elite', 'premium']],
+  ['Outlets',   ['elite', 'premium']],
+  ['Concealed', ['elite']]
+];
+function lightChart(){
+  const cols = [['elite','ELI'],['premium','PRE'],['standard','STA']];
+  const rows = LIGHT_FEATURES.map(([label,on]) => `<div class="pc-row"><span class="pc-lab">${label}</span>${cols.map(([id])=>on.includes(id)?'<span class="pc-dot">✓</span>':'<span class="pc-dot off">—</span>').join('')}</div>`).join('');
+  return `<div class="planchart" role="group" aria-label="What each lighting plan includes">
+    <span class="pc-title">What each plan includes</span>
+    <div class="pc-row pc-top"><span class="pc-lab"></span>${cols.map(([,h])=>`<span class="pc-head">${h}</span>`).join('')}</div>
+    ${rows}
+    <span class="pc-note">Elite covers everything · Standard is internal only.</span>
+  </div>`;
+}
 function viewOptions(step){
   if(step.square){
     const tiles = step.opts.map(o => `<button type="button" class="fcard${state[step.key]===o.id?' on':''}" data-pick="${o.id}" aria-pressed="${state[step.key]===o.id}" aria-label="${esc(o.name)}, ${esc(optLabel(step,o))}">
       <span class="fimg"><img src="${A}${o.img}" alt="" loading="eager"><span class="tick" aria-hidden="true">✓</span></span>
       <span class="fmeta"><span class="fname">${esc(o.name)}</span><span class="frate">${esc(optLabel(step,o))}</span></span>
     </button>`).join('');
-    return `${headHtml(step)}<div class="tgrid" role="group" aria-label="${esc(step.title)}">${tiles}</div>`;
+    return `${headHtml(step)}<div class="tgrid" role="group" aria-label="${esc(step.title)}">${tiles}</div>${step.id==='lighting' ? lightChart() : ''}`;
   }
   return `${headHtml(step)}<div class="grid" style="--c:${step.c||3};--cm:${step.cm||1};--rh:${step.rh||300}px;--rhm:${step.rhm||150}px">${step.opts.map((o,i)=>optionCard(step,o,i)).join('')}</div>`;
 }
@@ -1669,24 +1686,18 @@ function viewAccessories(){
   if(!state.acc.chitTouched) state.acc.chitkini = d;
   if(!state.acc.lockTouched) state.acc.lock = d;
   const accTotal = (state.acc.chitOn ? state.acc.chitkini * RATES.chitkini : 0) + (state.acc.lockOn ? state.acc.lock * RATES.lock : 0) + (Number(state.acc.rods)||0)*RATES.rod;
-  const row = (id,title,copy,rate,qty,on,img) => `<div class="acc-card ${on?'on':''}">
-    <button type="button" class="acc-pick" data-act="acc" data-id="${id}" aria-pressed="${on}">
-      <span class="acc-ico"><img src="${A}${img}" alt=""></span>
-      <span class="acc-copy"><h3>${title}</h3><p>${copy}</p><span class="pr">${inr(rate)} each</span></span>
-      <span class="toggle" aria-hidden="true" aria-pressed="${on}"></span>
-    </button>
-    <div class="acc-row"><span class="lbl">Quantity</span><div class="qty"><button type="button" data-act="accqty" data-id="${id}" data-d="-1" aria-label="Fewer ${title}">−</button><span>${qty}</span><button type="button" data-act="accqty" data-id="${id}" data-d="1" aria-label="More ${title}">+</button></div></div>
-    <span class="acc-total">${qty} × ${inr(rate)} · ${inr(qty*rate)}</span>
-  </div>`;
+  const card = (id,title,copy,rate,qty,on,img,toggle) => `<article class="acc-card ${on?'on':''}">
+    ${toggle ? `<button type="button" class="acc-media" data-act="acc" data-id="${id}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${title}"><img src="${A}${img}" alt="${esc(title)}"><span class="acc-state">${on?'Added':'Add'}</span></button>` : `<div class="acc-media"><img src="${A}${img}" alt="${esc(title)}"></div>`}
+    <div class="acc-body"><h3>${title}</h3><p>${copy}</p><span class="pr">${inr(rate)} each</span>
+      <div class="acc-row"><span class="lbl">Quantity</span><div class="qty"><button type="button" data-act="accqty" data-id="${id}" data-d="-1" aria-label="Fewer ${title}">−</button><span>${qty}</span><button type="button" data-act="accqty" data-id="${id}" data-d="1" aria-label="More ${title}">+</button></div></div>
+      <span class="acc-total">${qty} × ${inr(rate)} · ${inr(qty*rate)}</span>
+    </div>
+  </article>`;
   return `${headHtml({ title:'Add accessories', hint:'Optional. Chitkini and door lock are off by default. Quantities start at the calculated shutter count.' })}
   <div class="acc-grid">
-    ${row('chitkini','Chitkini','10 inch and below. One per shutter by default.',RATES.chitkini,state.acc.chitkini,state.acc.chitOn,'accessories/chitkini.jpg')}
-    ${row('lock','Door lock','One per shutter by default. Change the quantity if you need fewer.',RATES.lock,state.acc.lock,state.acc.lockOn,'accessories/lock.jpg')}
-    <div class="acc-card ${Number(state.acc.rods)>0?'on':''}">
-      <div class="acc-pick static"><span class="acc-ico"><img src="${A}accessories/hanger-rod.jpg" alt=""></span><span class="acc-copy"><h3>Hanger rod</h3><p>With connector for longer spans. Add as many as you need.</p><span class="pr">${inr(RATES.rod)} each</span></span></div>
-      <div class="acc-row"><span class="lbl">Quantity</span><div class="qty"><button type="button" data-act="rod" data-d="-1" aria-label="Fewer hanger rods">−</button><span>${Number(state.acc.rods)||0}</span><button type="button" data-act="rod" data-d="1" aria-label="More hanger rods">+</button></div></div>
-      <span class="acc-total">${Number(state.acc.rods)||0} rods · ${inr((Number(state.acc.rods)||0)*RATES.rod)}</span>
-    </div>
+    ${card('chitkini','Chitkini','10 inch and below. One per shutter by default.',RATES.chitkini,state.acc.chitkini,state.acc.chitOn,'accessories/chitkini.jpg',true)}
+    ${card('lock','Door lock','One per shutter by default. Change the quantity if you need fewer.',RATES.lock,state.acc.lock,state.acc.lockOn,'accessories/lock.jpg',true)}
+    ${card('rods','Hanger rod','With connector for longer spans. Add as many as you need.',RATES.rod,Number(state.acc.rods)||0,Number(state.acc.rods)>0,'accessories/hanger-rod.jpg',false)}
   </div>
   <div class="sumbox"><span>Accessories subtotal</span><b>${inr(accTotal)}</b></div>
   <div class="after"><button class="btn" type="button" data-go="7">${accTotal?'Continue →':'Skip →'}</button></div>`;
@@ -1782,6 +1793,7 @@ stage.addEventListener('click', e => {
     const id=act.dataset.id, d=Number(act.dataset.d);
     if(id==='chitkini'){ state.acc.chitkini=Math.max(0,(Number(state.acc.chitkini)||0)+d); state.acc.chitTouched=true; }
     if(id==='lock'){ state.acc.lock=Math.max(0,(Number(state.acc.lock)||0)+d); state.acc.lockTouched=true; }
+    if(id==='rods'){ state.acc.rods=Math.max(0,(Number(state.acc.rods)||0)+d); }
     save(); draw(); return;
   }
   if(a === 'rod'){
