@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="theme-color" content="#121110">
+<title>Homesic · Wardrobe price</title>
+<meta name="description" content="Price your hinged wardrobe in a few minutes. Real rates, free site visit, 10-year service warranty.">
+<meta property="og:title" content="Homesic · Wardrobe price">
+<meta property="og:description" content="Build a live wardrobe quote: board, finish, handles, hinges, lighting and accessories. Real rates, free site visit.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231C1B19'/%3E%3Cpath d='M8 24V14l8-6 8 6v10' fill='none' stroke='%23F3F0EA' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#121110; --white:#1B1A18; --frame:#ECE7DF; --grid:rgba(255,255,255,.028);
+  --ink:#F1ECE4; --ink2:#CFC8BC; --muted:#958D80;
+  --line:#2B2926; --line2:#3D3A35;
+  --accent:#C98A5B; --accent-d:#DDA67C; --accent-bg:rgba(201,138,91,.15);
+  --ok:#86B596; --warn:#E3906F;
+  --r:6px;
+  --display:Jost,"Futura","Avenir Next",ui-sans-serif,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;
+  color:var(--ink);
+  font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+h1,h2{margin:0;font-family:var(--display);font-weight:500;letter-spacing:-.6px;line-height:1.08}
+h1{font-size:clamp(26px,3.4vw,42px)}
+h2{font-size:22px;letter-spacing:-.2px}
+h1:focus{outline:none}
+p{margin:0}
+.eyebrow{font-family:var(--display);font-size:12px;letter-spacing:2.2px;text-transform:uppercase;font-weight:500;color:var(--accent);margin-bottom:8px}
+.hint{font-size:13px;color:var(--muted)}
+
+/* ---------- shell ---------- */
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.top{flex:none;border-bottom:1px solid var(--line);background:rgba(18,17,16,.82);transition:background .5s,border-color .5s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top)}
+.top .in{max-width:1180px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:auto}
+.brand svg{width:30px;height:30px;flex:none}
+.brand b{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:3px}
+.brand small{display:block;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin-top:-2px}
+
+/* ---------- floating step dock ---------- */
+.dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;transition:opacity .4s,transform .5s var(--ease)}
+body.start .dock,.dock.gone{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+.dock-bar{display:flex;align-items:center;gap:4px;padding:6px 16px 6px 6px;background:rgba(32,30,28,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.1);border-radius:999px;box-shadow:0 24px 48px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06)}
+.dock-btn{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--ink);display:grid;place-items:center;font-size:16px;transition:background .2s,opacity .2s}
+.dock-btn:hover:not(:disabled){background:rgba(255,255,255,.16)}
+.dock-btn:disabled{opacity:.3;cursor:default}
+.dock-cur{display:flex;flex-direction:column;align-items:flex-start;gap:5px;border:0;background:none;padding:4px 12px;font-family:var(--display);font-size:14px;color:var(--ink);line-height:1}
+.dots{display:flex;gap:4px}
+.dots i{width:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);transition:width .3s var(--ease),background .3s}
+.dots i.done{background:var(--accent)}
+.dots i.cur{width:18px;background:var(--ink)}
+.dock-sep{width:1px;height:28px;background:rgba(255,255,255,.12);margin:0 6px}
+.est{line-height:1.1}
+.est span{display:block;font-family:var(--display);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.est b{font-family:var(--display);font-weight:500;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.est.bump b{animation:bump .5s var(--ease)}
+@keyframes bump{40%{color:var(--accent);transform:translateY(-1px)}}
+.dock-menu{position:absolute;left:50%;bottom:calc(100% + 12px);width:300px;padding:8px;transform:translate(-50%,10px) scale(.97);transform-origin:50% 100%;
+  background:rgba(32,30,28,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);border-radius:18px;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.9);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s var(--ease);
+  max-height:min(78vh,700px);overflow-y:auto;overscroll-behavior:contain}
+.dock-menu::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.dock.open .dock-menu{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+@media (hover:hover){ .dock:hover .dock-menu{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)} }
+.dock-menu button{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;width:100%;padding:7px 10px;border:0;border-radius:11px;background:none;color:var(--ink2);text-align:left;font-size:14px;transition:background .15s}
+.dock-menu button:hover{background:rgba(255,255,255,.07);color:var(--ink)}
+.dock-menu button.cur{background:var(--accent-bg);color:var(--ink)}
+.dock-menu .n{font-family:var(--display);font-size:11px;letter-spacing:1px;color:var(--muted)}
+.dock-menu button.done .n{color:var(--accent)}
+.dock-menu em{font-style:normal;font-size:12.5px;color:var(--muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:500;font-size:14px;transition:background .15s,border-color .15s,opacity .2s;text-decoration:none;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
+.btn:disabled{background:transparent;color:var(--muted);border-color:var(--line2);cursor:not-allowed}
+.btn.lg{padding:16px 30px;font-size:15px}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.line:hover{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible,.dock button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- stage + transitions ---------- */
+#stage{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:100%;max-width:1180px;margin:0 auto;padding:28px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;
+  transition:opacity .26s ease,transform .32s var(--ease),filter .26s ease}
+body:not(.start) #stage{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#stage.out{opacity:0;transform:translateY(calc(var(--d,1) * -16px)) scale(.985);filter:blur(6px)}
+#stage.in{opacity:0;transform:translateY(calc(var(--d,1) * 22px));filter:blur(4px);transition:none}
+.head{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.head-copy{min-width:0}
+.head .hint{margin-top:6px}
+.head-action{flex:none;display:flex;gap:8px;margin-top:2px}
+.head-action .btn{padding:11px 18px}
+
+/* subtle board comparison, closed by default */
+.compare{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:rgba(18,17,16,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+.compare summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+  font-family:var(--display);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.compare summary::-webkit-details-marker{display:none}
+.compare summary::after{content:'+';font-size:14px;color:var(--muted)}
+.compare[open] summary::after{content:'–'}
+.compare .cmp{padding:0 14px 12px}
+.compare table{width:100%;border-collapse:collapse;font-size:12px}
+.compare th,.compare td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);color:var(--ink2);font-weight:400}
+.compare thead th{color:var(--muted);font-size:10.5px;letter-spacing:.8px;text-transform:uppercase}
+.compare tbody th{width:31%;color:var(--muted);font-weight:500}
+.compare tbody tr:last-child td{color:var(--accent-d)}
+#stage:has(.compare[open]){overflow-y:auto;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* ---------- option grid ---------- */
+.grid{flex:0 1 auto;min-height:0;display:grid;gap:14px;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-auto-rows:minmax(0,var(--rh))}
+.after{flex:none;display:flex;justify-content:flex-end;margin-top:18px;animation:rise .45s var(--ease) both}
+.opt{position:relative;display:flex;flex-direction:column;min-height:0;padding:0;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  transition:border-color .2s,box-shadow .2s,opacity .3s,transform .3s var(--ease);animation:rise .45s var(--ease) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.opt:hover{border-color:var(--line2);box-shadow:0 18px 40px -24px rgba(0,0,0,.8)}
+.opt.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.grid.picked .opt:not(.on){opacity:.25;transform:scale(.97)}
+.ph{position:relative;flex:1;min-height:0;margin:6px 6px 0;border-radius:4px;background:var(--frame);overflow:hidden;isolation:isolate}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:var(--o,center);transform:scale(var(--z,1));transform-origin:var(--o,center);
+  mix-blend-mode:multiply;filter:saturate(.88) contrast(1.03);transition:transform .7s var(--ease)}
+.ph img.fit{object-fit:contain;padding:6%;transform:none}
+.opt:hover .ph img{transform:scale(calc(var(--z,1) * 1.05))}
+.opt:hover .ph img.fit{transform:scale(1.04)}
+.ph > svg{width:100%;height:100%;padding:8% 12%}
+.meta{flex:none;padding:11px 14px 13px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.nm{font-family:var(--display);font-size:17px;font-weight:500;display:flex;align-items:center;gap:8px;line-height:1.2}
+.nm em{font-style:normal;font-family:var(--display);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;background:var(--accent-bg);color:var(--accent-d);padding:2px 6px;border-radius:2px;white-space:nowrap}
+.ds{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr{font-size:13px;font-weight:600;color:var(--accent-d);font-variant-numeric:tabular-nums}
+.tick{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(18,17,16,.55);border:1px solid rgba(255,255,255,.35);color:transparent;font-size:12px;font-weight:700}
+.opt.on .tick{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.opt-hit{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;overflow:hidden}
+.opt-hit:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.qtybar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
+.qlabel{font-family:var(--display);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.qty button{width:30px;height:28px;border:0;background:rgba(255,255,255,.06);color:var(--ink);font-size:15px;line-height:1}
+.qty button:hover{background:var(--accent-bg)}
+.qty span{min-width:26px;text-align:center;font-size:13px;font-weight:600}
+
+/* extra detail on hover / keyboard focus */
+.detail{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;gap:3px;padding:12px 14px;
+  background:linear-gradient(180deg,rgba(18,17,16,.93),rgba(18,17,16,.99));border-top:1px solid var(--accent);
+  transform:translateY(102%);transition:transform .28s var(--ease);pointer-events:none}
+.opt:hover .detail,.opt:focus-visible .detail{transform:translateY(0)}
+.detail b{font-family:var(--display);font-size:14px;font-weight:500;color:var(--ink)}
+.detail span{font-size:12px;line-height:1.35;color:var(--ink2)}
+.detail span:first-of-type{color:var(--accent-d);font-weight:500}
+.ph-none{display:grid;place-items:center;width:100%;height:100%;min-height:120px;padding:12px;
+  color:var(--muted);font-family:var(--display);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;
+  border:1px dashed var(--line2);border-radius:4px}
+@media (hover:none){ .detail{display:none} }
+
+/* ---------- start ---------- */
+.hero{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;max-width:560px}
+.hero h1{font-size:clamp(38px,5.4vw,72px);letter-spacing:-1.6px;line-height:1}
+.hero .lead{color:var(--ink2);font-size:16.5px;margin-top:16px;max-width:440px}
+.hero .hint{color:var(--ink2)}
+.from{margin:28px 0;padding:16px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
+.hero > *{animation:rise .8s var(--ease) both}
+.hero > :nth-child(2){animation-delay:.08s}.hero > :nth-child(3){animation-delay:.16s}.hero > :nth-child(4){animation-delay:.24s}.hero > :nth-child(5){animation-delay:.32s}.hero > :nth-child(6){animation-delay:.4s}
+.backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;opacity:1;transition:opacity .7s ease;pointer-events:none}
+body.light .backdrop{opacity:0}
+.backdrop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;filter:brightness(.8);animation:kb 22s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}}
+.backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,11,10,.96) 0%,rgba(12,11,10,.82) 32%,rgba(12,11,10,.25) 62%,rgba(12,11,10,.1) 100%),linear-gradient(180deg,rgba(12,11,10,.55),transparent 18%)}
+/* quiz, size and quote pages sit on the same cover photo; a scrim keeps the type readable */
+body:not(.start) .backdrop::after{
+  background:linear-gradient(180deg,rgba(12,11,10,.80) 0%,rgba(12,11,10,.52) 36%,rgba(12,11,10,.62) 70%,rgba(12,11,10,.9) 100%);
+}
+body.start .top{background:transparent;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.app{position:relative;z-index:1}
+.from b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(30px,3.4vw,42px);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:13px;color:var(--ink2)}
+.trust li::before{content:"✓";color:var(--ok);margin-right:6px;font-weight:700}
+
+/* ---------- size ---------- */
+.field label{display:block;font-family:var(--display);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.field input{width:100%;padding:14px;border:1px solid var(--line2);border-radius:4px;background:var(--white);font-family:var(--display);font-size:24px;min-width:0}
+.field input:focus{outline:2px solid var(--accent-bg);border-color:var(--accent)}
+.field input::placeholder{color:#5E5850}
+.field .err{color:var(--warn);font-size:12px;margin-top:4px}
+.field .err:empty{display:none}
+.sizewrap{width:100%;max-width:560px;margin:auto}
+.sizecard{width:100%;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:4px 24px 22px;animation:rise .45s var(--ease) both}
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.presets .hint{margin-right:4px}
+.presets button{border:1px solid var(--line2);background:transparent;color:var(--ink2);border-radius:999px;padding:7px 14px;font-size:13px;font-variant-numeric:tabular-nums;transition:all .15s}
+.presets button:hover,.presets button.on{border-color:var(--accent);background:var(--accent-bg);color:var(--ink)}
+.dim{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dim label{font-family:var(--display);font-size:18px;font-weight:500}
+.stepper{display:flex;align-items:center;gap:2px;border:1px solid var(--line2);border-radius:999px;padding:4px;transition:border-color .15s}
+.stepper:focus-within{border-color:var(--accent)}
+.stepper button{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:var(--ink);font-size:20px;line-height:1}
+.stepper button:hover{background:var(--accent-bg)}
+.stepper input{width:58px;border:0;background:transparent;text-align:right;font-family:var(--display);font-size:22px;color:var(--ink);padding:0;-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stepper input:focus{outline:none}
+.stepper input::placeholder{color:#5E5850}
+.stepper span{color:var(--muted);font-size:13px;margin:0 8px 0 5px}
+.sizefoot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;flex-wrap:wrap}
+#rRun{font-variant-numeric:tabular-nums;color:var(--ink2)}
+
+/* ---------- light pages: details gate + quotation ---------- */
+body{transition:background-color .6s ease}
+body.light{--bg:#EFEAE2;--white:#fff;--ink:#1C1B19;--ink2:#47433D;--muted:#7A746B;--line:#E2DCD1;--line2:#CDC4B5;--grid:rgba(28,27,25,.045);
+  --accent:#A4643A;--accent-d:#874F2B;--accent-bg:#F2E6DA;--ok:#3D6A4E}
+body.light .top{background:rgba(239,234,226,.85)}
+.brand svg rect{fill:var(--ink);transition:fill .6s}.brand svg path{stroke:var(--bg);transition:stroke .6s}
+.gate{position:relative;margin:auto;width:100%;max-width:470px;background:#1C1B19;color:#F1ECE4;border-radius:16px;padding:36px 34px 28px;
+  box-shadow:0 50px 90px -40px rgba(28,27,25,.75);animation:pop .6s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.gate .ready{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#9FD0AE;background:rgba(134,181,150,.12);border-radius:999px;padding:6px 12px 6px 6px;margin-bottom:18px}
+.gate .ready i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#86B596;color:#1C1B19;display:grid;place-items:center;font-size:11px;font-weight:700}
+.gate h1{color:#fff;font-size:clamp(28px,3vw,36px)}
+.gate .sub{color:#A9A194;margin:10px 0 24px;font-size:14px}
+.gate form{display:flex;flex-direction:column;gap:14px}
+.gate .field label{color:#CFC8BC}
+.gate .field input{background:#262421;border-color:#3D3A35;color:#F1ECE4;font-family:Inter,sans-serif;font-size:16px;padding:14px}
+.gate .field input:focus{border-color:#C98A5B;outline:2px solid rgba(201,138,91,.2)}
+.gate .btn{width:100%;margin-top:6px;background:#F1ECE4;border-color:#F1ECE4;color:#1C1B19}
+.gate .btn:hover{background:#C98A5B;border-color:#C98A5B}
+.gate .err{color:#E3906F}
+.gate .fine{margin-top:14px;text-align:center;font-size:12.5px;color:#958D80}
+.gate-back{position:absolute;top:14px;right:18px;color:#A9A194;text-decoration:none}
+.gate .opt-badge{margin-left:6px;font-family:var(--display);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#A9A194;border:1px solid #3D3A35;border-radius:999px;padding:2px 7px;vertical-align:1px}
+.upload{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;text-align:left;font-size:14px;
+  background:#262421;border:1px dashed #4A453E;border-radius:6px;color:#CFC8BC;transition:border-color .15s,background .15s}
+.upload:hover{border-color:var(--accent);background:#2B2826}
+.up-ico{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(201,138,91,.18);color:#DDA67C;font-size:16px;flex:none}
+.up-meta{min-width:0;display:block}
+.up-meta b{display:block;font-size:14px;color:#F1ECE4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up-meta small{display:block;font-size:12px;color:#958D80}
+.upload.has-file{background:#262421;border-style:solid;cursor:default}
+.upload.has-file img{width:46px;height:46px;object-fit:cover;border-radius:4px;flex:none}
+.pdfbadge{display:grid;place-items:center;width:46px;height:46px;border-radius:4px;background:rgba(201,138,91,.18);color:#DDA67C;font-weight:600;font-size:11px;letter-spacing:.5px;flex:none}
+
+body.doc #stage{overflow-y:auto;padding-bottom:40px}
+.qdoc{width:100%;max-width:900px;margin:0 auto}
+.doc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.doc-acts{display:flex;gap:8px;flex-wrap:wrap}
+.paper{background:#fff;color:#1C1B19;border-radius:10px;padding:40px 44px;box-shadow:0 1px 2px rgba(28,27,25,.06),0 40px 80px -50px rgba(28,27,25,.45);animation:pop .7s var(--ease) both}
+.paper-h{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:22px;border-bottom:2px solid #1C1B19}
+.pbrand{display:flex;align-items:center;gap:12px}
+.pbrand svg{width:38px;height:38px}
+.pbrand b{display:block;font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:3.5px}
+.pbrand small{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#7A746B}
+.pmeta{text-align:right;font-size:12.5px;color:#7A746B;display:flex;flex-direction:column;gap:2px}
+.pmeta b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#1C1B19;letter-spacing:.5px}
+.pinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:22px 0;border-bottom:1px solid #E2DCD1}
+.pinfo span{display:block;font-family:var(--display);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#A4643A;margin-bottom:4px}
+.pinfo b{display:block;font-weight:600;font-size:14px}
+.pinfo i{display:block;font-style:normal;font-size:13px;color:#7A746B;margin-top:2px}
+.items{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.items th{font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7A746B;text-align:left;padding:12px 8px;border-bottom:1px solid #E2DCD1}
+.items td{padding:12px 8px;border-bottom:1px solid #EFEAE2;vertical-align:top;animation:rise .5s var(--ease) both;animation-delay:calc(.2s + var(--i) * 40ms)}
+.items td:first-child,.items th:first-child{color:#A9A194;width:28px}
+.items .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.items td.n:last-child{font-weight:600}
+.items small{color:#A9A194;font-size:11px}
+.ptotal{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 8px;border-bottom:2px solid #1C1B19}
+.ptotal span{font-family:var(--display);font-size:18px;font-weight:500}
+.ptotal small{font-family:Inter,sans-serif;font-size:12px;color:#7A746B;font-weight:400;margin-left:6px}
+.ptotal b{font-family:var(--display);font-weight:500;font-size:clamp(30px,4vw,40px);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.terms{padding:22px 0 6px}
+.terms > p{font-family:var(--display);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#A4643A;margin-bottom:10px}
+.terms > div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.terms > div > div{background:#F7F4EF;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.terms b{font-family:var(--display);font-weight:500;font-size:20px}
+.terms span{font-size:12px;color:#7A746B;line-height:1.3}
+.terms i{font-style:normal;font-weight:600;font-size:13.5px;font-variant-numeric:tabular-nums;margin-top:4px}
+.pnote{font-size:12px;color:#7A746B;margin-top:16px}
+.doc-foot{text-align:center;color:var(--muted);font-size:13.5px;margin:22px 0 8px}
+.delivery{font-size:12.5px;color:var(--muted);margin-top:5px}
+.delivery.sending{color:var(--accent-d)}
+.delivery.sent{color:var(--ok)}
+.delivery.failed{color:var(--warn)}
+.linkbtn{border:0;background:none;color:var(--accent-d);text-decoration:underline;padding:0;font-size:13.5px}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff!important}
+  .top,.dock,.backdrop,.doc-top,.doc-foot{display:none!important}
+  .app{height:auto}
+  #stage{padding:0!important;overflow:visible!important}
+  .paper{box-shadow:none;padding:0;animation:none}
+  .items{font-size:11.5px}
+  .items td,.items th{padding:5px 5px}
+  .pinfo{padding:14px 0;gap:12px}
+  .ptotal{padding:12px 6px}
+  .terms{padding:14px 0 4px}
+  .pnote{font-size:10.5px;margin-top:10px}
+  .items td{animation:none}
+  @page{size:A4;margin:14mm}
+  .pinfo{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .terms > div{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .items td,.items th{padding:8px 6px}
+  .items th:nth-child(4),.items td:nth-child(4){display:table-cell!important}
+  .terms,.ptotal{break-inside:avoid}
+}
+.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.done .ring{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--ok);color:var(--ok);display:grid;place-items:center;font-size:28px;animation:rise .5s var(--ease) both}
+.done .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.001ms!important}
+}
+
+/* ---------- tablet / phone ---------- */
+@media (max-width:860px){
+  .hero{justify-content:flex-end}
+  .hero h1{font-size:clamp(36px,10vw,52px)}
+  .backdrop img{object-position:50% 30%}
+  .backdrop::after{background:linear-gradient(0deg,rgba(12,11,10,.98) 34%,rgba(12,11,10,.55) 58%,rgba(12,11,10,.05) 82%),linear-gradient(180deg,rgba(12,11,10,.6),transparent 14%)}
+  body:not(.start) .backdrop::after{background:linear-gradient(180deg,rgba(10,9,8,.88) 0%,rgba(10,9,8,.74) 55%,rgba(10,9,8,.92) 100%)}
+  .hero .lead{font-size:14.5px;margin-top:8px}
+  .from{margin:14px 0;padding:10px 0}
+  .pinfo{grid-template-columns:1fr 1fr}
+  .terms > div{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .head{gap:10px}
+  .head-action .btn{padding:9px 12px;font-size:13px}
+  .top .in{padding:0 12px;height:58px;gap:10px}
+  .brand b{font-size:15px;letter-spacing:2.4px}
+  .brand small{display:none}
+  .brand svg{width:26px;height:26px}
+  .est b{font-size:17px}
+  .dock{bottom:calc(12px + env(safe-area-inset-bottom))}
+  .dock-menu{width:min(300px,calc(100vw - 32px))}
+  .dots{gap:3px}
+  .dots i{width:5px}
+  .dots i.cur{width:14px}
+  body:not(.start) #stage{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  #stage{padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+  .head{margin-bottom:14px}
+  h1{font-size:26px}
+  .grid{gap:10px;grid-template-columns:repeat(var(--cm),minmax(0,1fr));grid-auto-rows:minmax(0,var(--rhm))}
+  .after{margin-top:12px}
+  .after .btn{width:100%}
+  .grid.row .opt-hit{flex-direction:row;align-items:stretch}
+  .grid.row .ph{flex:0 0 42%;margin:6px 0 6px 6px}
+  .grid.row .meta{flex:1;justify-content:center;padding-right:40px}
+  .meta{padding:8px 10px 10px}
+  .nm{font-size:15px}
+  .grid:not(.row) .ds{display:none}
+  .pr{font-size:12px}
+  .gate{padding:28px 20px 22px;border-radius:14px}
+  .paper{padding:22px 16px;border-radius:8px}
+  .paper-h{flex-direction:column;align-items:flex-start;gap:14px}
+  .pmeta{text-align:left}
+  .pbrand b{font-size:18px;letter-spacing:3px}
+  .pinfo{grid-template-columns:1fr;gap:12px}
+  .items{font-size:12.5px}
+  .items th:nth-child(4),.items td:nth-child(4){display:none}
+  .leads-table th:nth-child(3),.leads-table td:nth-child(3){display:none}
+  .leads-table th:nth-child(4),.leads-table td:nth-child(4){display:table-cell}
+  .items td,.items th{padding:10px 4px}
+  .doc-acts{width:100%}
+  .doc-acts .btn{flex:1}
+  .sizecard{padding:0 16px 16px}
+  .dim{padding:11px 0}
+  .dim label{font-size:16px}
+  .sizefoot .btn{width:100%}
+}
+@media (max-height:720px) and (max-width:640px){
+  .trust{display:none}
+}
+@media (max-height:560px){ #stage{overflow:auto} }
+
+/* ---------- wardrobe extras ---------- */
+.acc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.acc-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-height:190px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.acc-card.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.acc-ico{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--accent-d);flex:none}
+.acc-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.acc-card h3{font-family:var(--display);font-size:19px;font-weight:500;margin:0;line-height:1.1}
+.acc-card p{font-size:12.5px;color:var(--muted);line-height:1.35;min-height:34px}
+.acc-card .pr{font-size:13px;color:var(--accent-d);font-weight:600}
+.acc-row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.acc-row .lbl{font-family:var(--display);font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.toggle{position:relative;width:44px;height:25px;flex:none;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.06);transition:all .2s}
+.toggle:after{content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:var(--ink2);transition:transform .2s,background .2s}
+.toggle[aria-pressed="true"]{background:var(--accent-bg);border-color:var(--accent)}
+.toggle[aria-pressed="true"]:after{transform:translateX(19px);background:var(--accent)}
+.acc-total{font-size:12px;color:var(--ink2);margin-top:4px}
+.sumbox{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2);margin-top:14px}
+.sumbox b{font-family:var(--display);font-size:18px;font-weight:500;color:var(--ink)}
+@media (max-width:640px){.acc-grid{grid-template-columns:1fr;gap:10px}.acc-card{min-height:0;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto auto;column-gap:10px;padding:12px}.acc-ico{grid-row:1/3}.acc-card h3{grid-column:2}.acc-card p{grid-column:2;min-height:0}.acc-row{grid-column:2}.acc-total{grid-column:2}.acc-card .pr{grid-column:2}.acc-card .acc-ico{grid-row:1/4}}
+.quote-status{font-size:12.5px;color:var(--muted);margin-top:5px}.quote-status.sending{color:var(--accent-d)}.quote-status.sent{color:var(--ok)}.quote-status.failed{color:var(--warn)}
+.feedback{background:#fff;color:#1C1B19;border-radius:10px;padding:26px 30px;margin-top:16px;box-shadow:0 1px 2px rgba(28,27,25,.06),0 30px 60px -45px rgba(28,27,25,.4)}
+.feedback h2{font-size:22px;color:#1C1B19;margin-bottom:4px}
+.feedback .sub{font-size:12.5px;color:#7A746B;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.chip{border:1px solid #D8D0C3;background:#F7F4EF;color:#47433D;border-radius:999px;padding:8px 12px;font-size:12px;transition:all .15s;cursor:pointer}
+.chip:hover{border-color:#A4643A}.chip[aria-pressed="true"]{background:#F2E6DA;border-color:#A4643A;color:#1C1B19}
+.budget-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.budget-row label{font-family:var(--display);font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:#A4643A}
+.budget-row output{font-size:13px;font-weight:600;color:#1C1B19}
+input[type=range]{width:100%;accent-color:#A4643A;margin:4px 0 6px}
+.budget-msg{font-size:12.5px;color:#7A746B;min-height:18px}
+.feedback-foot{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.feedback-foot .btn{background:#1C1B19;border-color:#1C1B19;color:#fff}
+.feedback-foot .btn:hover{background:#A4643A;border-color:#A4643A}
+.feedback-foot .hint{font-size:12px;color:#7A746B}
+@media print{.feedback{display:none!important}}
+@media (max-width:640px){.feedback{padding:20px 16px}.feedback h2{font-size:20px}.chips{gap:6px}.chip{font-size:11px;padding:7px 10px}.feedback-foot .btn{width:100%}}
+.trustline{display:flex;flex-wrap:wrap;gap:5px 16px;margin:18px 0 0;font-size:13px;color:var(--ink2)}
+.trustline span::before{content:"✓";color:var(--ok);margin-right:6px;font-weight:700}
+@media (max-width:640px){.trustline{font-size:12px;gap:4px 12px}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="assets/hero-phone.jpg"><img src="assets/hero-desktop.jpg" alt=""></picture></div>
+<div class="app">
+  <header class="top">
+    <div class="in">
+      <a class="brand" href="#" id="home" aria-label="Homesic, back to start">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#F1ECE4"/><path d="M8 24V14l8-6 8 6v10" fill="none" stroke="#121110" stroke-width="2.4"/></svg>
+        <span><b>HOMESIC</b><small>Interiors &amp; Design</small></span>
+      </a>
+    </div>
+  </header>
+  <main id="stage" aria-live="polite"></main>
+</div>
+<nav class="dock" id="dock" aria-label="Steps">
+  <div class="dock-menu" id="dockMenu"></div>
+  <div class="dock-bar">
+    <button class="dock-btn" id="back" type="button" aria-label="Back">←</button>
+    <button class="dock-cur" id="dockCur" type="button" aria-expanded="false" aria-controls="dockMenu">
+      <span class="dots" id="dots"></span><span id="dockStep"></span>
+    </button>
+    <span class="dock-sep"></span>
+    <div class="est" id="est"><span id="estLbl">Estimate</span><b id="total">—</b></div>
+  </div>
+</nav>
+<script>
+/* ============================================================
+   HOMESIC · HINGED WARDROBE QUOTE BUILDER
+   Rates live in RATES. Lead delivery lives in CONFIG.
+   ============================================================ */
+const CONFIG = {
+  whatsapp: '918527025058',
+  leadEndpoint: '',        // paste the Google Apps Script Web app URL here
+  leadToken: '',           // same random token as the Apps Script SECRET
+  leadCompany: 'Homesic',
+  calendly: ''
+};
+const RATES = {
+  wood: {
+    hdhmr: { laminate:1450, acrylic:1600, membrane:2500, pu:2600, veneer:2600, rattan:3000 },
+    bwr:   { laminate:1800, acrylic:2000, membrane:2700, pu:2900, veneer:2900, rattan:3200 },
+    bwp:   { laminate:1900, acrylic:2100, membrane:2800, pu:2800, veneer:3200, rattan:3200 }
+  },
+  handle: { profile:600, bar:400, groove:150, knob:400 },
+  hinge:  { standard:250, soft:400, push:600 },
+  lighting: { standard:10000, premium:20000, elite:30000 },
+  leg:50, skirting:3000, chitkini:600, lock:700, rod:3000,
+  design:0.05
+};
+const TERMS = [['Booking', .10], ['Production', .40], ['Before shutters & hardware', .45], ['Handover', .05]];
+const A = 'assets/';
+const STORE = 'homesic.wardrobe.v1';
+const LEADS = 'homesic.wardrobe.leads.v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+const round1 = n => Math.round(Number(n) * 10) / 10;
+const byId = (list,id) => list.find(o => o.id === id) || null;
+const stage = $('stage');
+const half = n => Math.max(0, Math.round((Number(n) || 0) * 2) / 2);
+
+const BOARDS = [
+  { id:'hdhmr', name:'HDHMR', ds:'Dense and moisture resistant', img:'board-hdhmr-board.jpg', tag:'Popular' },
+  { id:'bwr', name:'BWR ply', ds:'Water-resistant plywood', img:'board-bwr-plywood.jpg' },
+  { id:'bwp', name:'BWP ply', ds:'Waterproof marine plywood', img:'board-bwp-marine-plywood.jpg' }
+];
+const FINISHES = [
+  { id:'laminate', name:'Laminate', ds:'Everyday, hard-wearing', img:'card-laminate.jpg', tag:'Popular' },
+  { id:'acrylic', name:'Acrylic', ds:'Glossy, seamless front', img:'card-acrylic.jpg' },
+  { id:'membrane', name:'Membrane', ds:'Soft matte finish', img:'card-textured-membrane.jpg' },
+  { id:'pu', name:'PU', ds:'Smooth painted finish', img:'card-spray-painted.jpg' },
+  { id:'veneer', name:'Veneer', ds:'Natural wood grain', img:'card-natural-solid-wood.jpg' },
+  { id:'rattan', name:'Rattan', ds:'Textured woven front', img:'card-jute-rattan.jpg' }
+];
+const HANDLES = [
+  { id:'profile', name:'Profile', ds:'Slim aluminium edge', img:'profile-handle.jpg', tag:'Popular' },
+  { id:'bar', name:'Bar pull', ds:'A clean horizontal bar', img:'l-grip-handle.jpg' },
+  { id:'groove', name:'Groove', ds:'Recessed finger pull', img:'groove-handle.jpg' },
+  { id:'knob', name:'Knob', ds:'Classic round knob', img:'knob-handle.jpg' }
+];
+const HINGES = [
+  { id:'standard', name:'Standard', ds:'Everyday hinge', img:'hardware-standard.jpg' },
+  { id:'soft', name:'Soft-close', ds:'No slamming', img:'hardware-soft-close.jpg', tag:'Popular' },
+  { id:'push', name:'Push-to-open', ds:'Handle-free fronts', img:'hardware-push-open.jpg' }
+];
+const LIGHTING = [
+  { id:'standard', name:'Standard', ds:'One light per wardrobe', img:'lighting-internal.jpg', tag:'Popular' },
+  { id:'premium', name:'Premium', ds:'More even internal light', img:'lighting-internal-external-outlets.jpg' },
+  { id:'elite', name:'Elite', ds:'Full internal and accent light', img:'lighting-complete.jpg' }
+];
+const DEFAULTS = { board:'hdhmr', finish:'laminate', handle:'profile', hinge:'soft', lighting:'standard', acc:{ chitkini:false, lock:false, rods:0 } };
+
+const fresh = () => ({
+  step:0, l:'', h:'',
+  board:'', finish:'', handle:'', hinge:'', lighting:'',
+  acc:{ chitkini:false, lock:false, rods:0 },
+  name:'', phone:'', email:'', city:'', plan:null, planError:'',
+  lead:null, feedback:{ reactions:[], budget:null, touched:false },
+  sent:false, dirty:false
+});
+let state = fresh();
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+  if(saved && typeof saved === 'object'){
+    state = Object.assign(state, saved);
+    state.acc = Object.assign({ chitkini:false, lock:false, rods:0 }, saved.acc || {});
+    state.feedback = Object.assign({ reactions:[], budget:null, touched:false }, saved.feedback || {});
+  }
+} catch(e) {}
+state.step = Math.max(0, Math.min(9, Number(state.step) || 0));
+let planUrl = '';
+
+const dims = () => ({ l:half(state.l), h:half(state.h) });
+const hasSize = () => dims().l > 0 && dims().h > 0;
+const sizeOk = () => hasSize();
+const woodRate = () => RATES.wood[state.board || 'hdhmr'][state.finish || 'laminate'];
+const boardRate = b => Math.min(...Object.values(RATES.wood[b.id]));
+
+function price(s = state){
+  const d = { l:half(s.l), h:half(s.h) };
+  const area = d.l > 0 && d.h > 0 ? d.l * d.h : 0;
+  const doors = area ? Math.ceil(d.l / 2) : 0;
+  const legs = area ? Math.ceil(d.l / 2) * 4 : 0;
+  const skirting = area ? Math.ceil(d.l / 10) : 0;
+  const wr = RATES.wood[s.board || 'hdhmr'][s.finish || 'laminate'];
+  const wood = Math.round(area * wr);
+  const handle = Math.round(doors * RATES.handle[s.handle || 'profile']);
+  const hinge = Math.round(doors * 2 * RATES.hinge[s.hinge || 'soft']);
+  const light = RATES.lighting[s.lighting || 'standard'];
+  const legAmt = legs * RATES.leg;
+  const skirtAmt = skirting * RATES.skirting;
+  const chit = s.acc && s.acc.chitkini ? doors * RATES.chitkini : 0;
+  const lock = s.acc && s.acc.lock ? doors * RATES.lock : 0;
+  const rods = s.acc ? Number(s.acc.rods) || 0 : 0;
+  const rodAmt = rods * RATES.rod;
+  const subtotal = wood + light + legAmt + skirtAmt + handle + hinge + chit + lock + rodAmt;
+  const design = Math.round(subtotal * RATES.design);
+  const total = subtotal + design;
+  return { d, area, doors, legs, skirting, wr, wood, handle, hinge, light, legAmt, skirtAmt, chit, lock, rods, rodAmt, subtotal, design, total };
+}
+const sampleTotal = () => price({ ...fresh(), ...DEFAULTS, l:6, h:7 }).total;
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+const STEPS = [
+  { id:'start' },
+  { id:'size' },
+  { id:'board', key:'board', eyebrow:'Board', title:'Choose the board', opts:BOARDS, c:3, cm:1, rh:310, rhm:170 },
+  { id:'finish', key:'finish', eyebrow:'Finish', title:'Choose the finish', opts:FINISHES, c:3, cm:2, rh:285, rhm:165 },
+  { id:'handle', key:'handle', eyebrow:'Handles', title:'Choose the handles', opts:HANDLES, c:4, cm:2, rh:285, rhm:165 },
+  { id:'hinge', key:'hinge', eyebrow:'Hinges', title:'Choose the hinge', opts:HINGES, c:3, cm:1, rh:310, rhm:170, hint:'Two hinges per shutter.' },
+  { id:'lighting', key:'lighting', eyebrow:'Lighting', title:'Choose the lighting', opts:LIGHTING, c:3, cm:1, rh:310, rhm:170 },
+  { id:'accessories', eyebrow:'Accessories', title:'Add accessories', hint:'Optional. Chitkini and door lock are off by default. Set the hanger rods you need.' },
+  { id:'details', eyebrow:'Details' },
+  { id:'quote', eyebrow:'Quote' }
+];
+const LAST = STEPS.length - 1;
+const complete = i => {
+  const s = STEPS[i];
+  if(s.id === 'start') return true;
+  if(s.id === 'size') return sizeOk();
+  if(s.id === 'accessories') return true;
+  if(s.id === 'details' || s.id === 'quote') return !!state.lead;
+  if(s.key) return !!state[s.key];
+  return true;
+};
+function chosen(st){
+  if(st.id === 'size') return sizeOk() ? `${dims().l} × ${dims().h} ft` : '';
+  if(st.id === 'details') return state.lead ? state.name : '';
+  if(st.id === 'quote') return '';
+  if(st.id === 'accessories') {
+    const n = (Number(state.acc.rods) || 0) + (state.acc.chitkini ? 1 : 0) + (state.acc.lock ? 1 : 0);
+    return n ? n + ' selected' : '';
+  }
+  if(st.key){ const o = byId(st.opts, state[st.key]); return o ? o.name : ''; }
+  return '';
+}
+function headHtml(step, action){
+  return `<div class="head"><div class="head-copy"><h1 tabindex="-1">${esc(step.title)}</h1>${step.hint ? `<p class="hint">${esc(step.hint)}</p>` : ''}</div>${action ? `<div class="head-action">${action}</div>` : ''}</div>`;
+}
+function visual(o){ return o.img ? `<img src="${A}${o.img}" alt="">` : `<span class="ph-none">${esc(o.name)}</span>`; }
+function optLabel(step,o){
+  if(step.id === 'board') return 'from ' + inr(boardRate(o)) + ' / sq ft';
+  if(step.id === 'finish') return inr(RATES.wood[state.board || 'hdhmr'][o.id]) + ' / sq ft';
+  if(step.id === 'handle') return inr(RATES.handle[o.id]) + ' / shutter';
+  if(step.id === 'hinge') return inr(RATES.hinge[o.id]) + ' / hinge';
+  if(step.id === 'lighting') return inr(RATES.lighting[o.id]) + ' fixed';
+  return '';
+}
+function optionCard(step,o,i){
+  const on = state[step.key] === o.id;
+  const rate = optLabel(step,o);
+  const detail = `<span class="detail" aria-hidden="true"><b>${esc(o.name)}</b><span>${esc(rate)}</span><span>${step.id === 'board' ? 'Finish rates are added on the next step.' : step.id === 'finish' ? 'Carcass area × this rate.' : step.id === 'handle' ? 'One handle per shutter.' : step.id === 'hinge' ? 'Two hinges per shutter.' : 'One lighting price per wardrobe.'}</span></span>`;
+  return `<div class="opt${on ? ' on' : ''}" style="--i:${i}">
+    <button type="button" class="opt-hit" data-pick="${o.id}" aria-pressed="${on}">
+      <span class="ph">${visual(o)}</span>
+      <span class="meta"><span class="nm">${esc(o.name)}${o.tag ? `<em>${o.tag}</em>` : ''}</span><span class="ds">${esc(o.ds || '')}</span><span class="pr">${rate}</span></span>
+      ${detail}<span class="tick" aria-hidden="true">✓</span>
+    </button>
+  </div>`;
+}
+function viewOptions(step){
+  const hint = step.id === 'finish' && state.board ? `<p class="hint">Rates shown for ${esc(byId(BOARDS,state.board).name)}.</p>` : '';
+  return `${headHtml(step)}${hint}<div class="grid${step.cm === 1 ? ' row' : ''}" style="--c:${step.c};--cm:${step.cm};--rh:${step.rh}px;--rhm:${step.rhm}px">${step.opts.map((o,i) => optionCard(step,o,i)).join('')}</div>`;
+}
+function viewStart(){
+  return `<div class="hero">
+    <h1 tabindex="-1">Your wardrobe, priced in a few minutes.</h1>
+    <p class="lead">Real rates. No showroom visit. See the price change with every choice.</p>
+    <div class="from"><span class="hint">A 6 × 7 ft hinged wardrobe from</span><b>${inr(sampleTotal())}</b></div>
+    <button class="btn lg" type="button" data-go="1">Price my wardrobe →</button>
+    <p class="trustline"><span>Real rates</span><span>Free site visit</span><span>10-year service warranty</span></p>
+  </div>`;
+}
+function viewSize(){
+  return `<div class="sizewrap">
+    ${headHtml({ title:'How big is the wardrobe?' }, `<button class="btn" type="button" id="sizeGo" data-go="2" ${sizeOk() ? '' : 'disabled'}>See my price →</button>`)}
+    <div class="sizecard">
+      <div class="dim"><label for="dl">Length</label><div class="stepper"><button type="button" data-bump="l" data-d="-0.5" aria-label="Less length">−</button><input id="dl" data-dim="l" type="number" inputmode="decimal" min="0.5" step="0.5" placeholder="6" value="${esc(state.l)}"><span>ft</span><button type="button" data-bump="l" data-d="0.5" aria-label="More length">+</button></div></div>
+      <div class="dim"><label for="dh">Height</label><div class="stepper"><button type="button" data-bump="h" data-d="-0.5" aria-label="Less height">−</button><input id="dh" data-dim="h" type="number" inputmode="decimal" min="0.5" step="0.5" placeholder="7" value="${esc(state.h)}"><span>ft</span><button type="button" data-bump="h" data-d="0.5" aria-label="More height">+</button></div></div>
+      <div class="sizefoot"><p id="rRun"></p></div>
+    </div>
+    <p class="hint" style="margin-top:12px">Length and height only, in half-foot steps.</p>
+  </div>`;
+}
+function updateSize(sync){
+  if(!$('sizeGo')) return;
+  if(sync){ $('dl').value = state.l; $('dh').value = state.h; }
+  const p = price();
+  $('rRun').textContent = hasSize() ? `${round1(p.area)} sq ft carcass · ${p.doors} shutters · ${inr(p.total)}` : '';
+  $('sizeGo').disabled = !sizeOk();
+}
+const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+function planBox(){
+  const f = state.plan;
+  if(!f) return `<button type="button" class="upload" data-act="pick-plan"><span class="up-ico" aria-hidden="true">↑</span><span class="up-meta"><b>Attach a floor plan</b><small>PDF, JPG or PNG · optional</small></span></button>`;
+  const thumb = (planUrl && f.type && f.type.startsWith('image/')) ? `<img src="${planUrl}" alt="">` : `<span class="pdfbadge">${f.type === 'application/pdf' ? 'PDF' : 'IMG'}</span>`;
+  return `<div class="upload has-file">${thumb}<span class="up-meta"><b>${esc(f.name)}</b><small>${fmtSize(f.size)} · <button type="button" class="linkbtn" data-act="remove-plan">Remove</button></small></span></div>`;
+}
+function viewDetails(){
+  if(!sizeOk()) return `<div class="done"><h1 tabindex="-1">Add the wardrobe size first</h1><button class="btn" type="button" data-go="1">Go to size</button></div>`;
+  const p = price();
+  return `<div class="gate">
+    <button class="linkbtn gate-back" type="button" data-act="back">← Back</button>
+    <h1 tabindex="-1">See your wardrobe quote</h1>
+    <p class="sub">${dims().l} × ${dims().h} ft · ${esc((byId(BOARDS,state.board)||{name:'HDHMR'}).name)} · ${esc((byId(FINISHES,state.finish)||{name:'Laminate'}).name)} · <b>${inr(p.total)}</b> including design</p>
+    <form id="lead" novalidate>
+      <div class="field"><label for="fn">Name</label><input id="fn" name="name" autocomplete="name" value="${esc(state.name)}"><p class="err" id="en"></p></div>
+      <div class="field"><label for="fp">Mobile number</label><input id="fp" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(state.phone)}"><p class="err" id="ep"></p></div>
+      <div class="field"><label for="fe">Email <span class="opt-badge">optional</span></label><input id="fe" name="email" type="email" inputmode="email" autocomplete="email" value="${esc(state.email)}"><p class="err" id="ee"></p></div>
+      <div class="field"><label for="fc">City</label><input id="fc" name="city" autocomplete="address-level2" value="${esc(state.city)}"><p class="err" id="ec"></p></div>
+      <div class="field"><label>Floor plan <span class="opt-badge">optional</span></label><input type="file" id="planInput" accept="application/pdf,image/jpeg,image/png" hidden>${planBox()}<p class="err" id="eplan">${esc(state.planError || '')}</p></div>
+      <button class="btn lg" type="submit">Show my quote →</button>
+    </form>
+    <p class="fine">We'll call to book your free site visit. No spam. The plan preview stays on this device.</p>
+  </div>`;
+}
+function quoteData(){
+  const p = price();
+  const board = byId(BOARDS,state.board) || BOARDS[0];
+  const finish = byId(FINISHES,state.finish) || FINISHES[0];
+  const handle = byId(HANDLES,state.handle) || HANDLES[0];
+  const hinge = byId(HINGES,state.hinge) || HINGES[1];
+  const light = byId(LIGHTING,state.lighting) || LIGHTING[0];
+  const lines = [];
+  lines.push({ d:`Carcass · ${board.name} with ${finish.name.toLowerCase()} finish`, q:p.area, u:'sq ft', r:p.wr, a:p.wood });
+  lines.push({ d:`${light.name} lighting`, q:1, u:'set', r:p.light, a:p.light });
+  lines.push({ d:`PVC legs (${p.legs}) + skirting (${p.skirting} strip${p.skirting === 1 ? '' : 's'})`, q:1, u:'set', r:p.legAmt + p.skirtAmt, a:p.legAmt + p.skirtAmt });
+  lines.push({ d:`${handle.name} handles`, q:p.doors, u:'shutters', r:RATES.handle[handle.id], a:p.handle });
+  lines.push({ d:`Hinges · ${hinge.name}`, q:p.doors * 2, u:'hinges', r:RATES.hinge[hinge.id], a:p.hinge });
+  if(state.acc.chitkini) lines.push({ d:'Chitkini (10 inch and below)', q:p.doors, u:'shutters', r:RATES.chitkini, a:p.chit });
+  if(state.acc.lock) lines.push({ d:'Door lock', q:p.doors, u:'shutters', r:RATES.lock, a:p.lock });
+  if(p.rods > 0) lines.push({ d:'Hanger rod with connector', q:p.rods, u:p.rods === 1 ? 'rod' : 'rods', r:RATES.rod, a:p.rodAmt });
+  lines.push({ d:'Design charge (5%)', q:1, u:'', r:p.design, a:p.design });
+  return { p, board, finish, handle, hinge, light, lines };
+}
+function deliveryText(){
+  const d = state.lead && state.lead.delivery;
+  if(d === 'sending') return 'Sending your request to the studio…';
+  if(d === 'sent') return 'Request sent to the studio.';
+  if(d === 'failed') return 'Could not reach the studio. Your request is saved on this device.';
+  return 'Saved on this device.';
+}
+function budgetDefault(total){ return Math.min(600000, Math.max(200000, Math.ceil(total / 25000) * 25000)); }
+function budgetMessage(total){
+  if(!state.feedback.touched) return 'Slide to where your budget sits — or leave it and we will still send the quote.';
+  const b = Number(state.feedback.budget);
+  if(b >= total) return `Fits this budget — ${inr(b - total)} to spare.`;
+  return `${inr(total - b)} above this budget.`;
+}
+function sendLabel(){
+  if(state.sent && !state.dirty) return state.lead && state.lead.delivery === 'local' ? 'Saved on this device ✓' : 'Request sent ✓';
+  if(state.sent) return 'Send updated feedback →';
+  return 'Send quote to studio →';
+}
+function feedbackHtml(){
+  const q = quoteData();
+  const val = state.feedback.touched ? state.feedback.budget : budgetDefault(q.p.total);
+  return `<section class="feedback" aria-labelledby="fbTitle">
+    <h2 id="fbTitle">Does this match what you had in mind?</h2>
+    <p class="sub">Your reaction helps the designer prepare for the call.</p>
+    <div class="chips" id="chips">${['Exactly what I expected','Good value','Slightly over budget','Too expensive','Change some choices','Need help deciding'].map(r => `<button type="button" class="chip" data-act="reaction" data-reaction="${esc(r)}" aria-pressed="${state.feedback.reactions.includes(r)}">${esc(r)}</button>`).join('')}</div>
+    <div class="budget-row"><label for="budget">Your budget</label><output id="budgetOut">${state.feedback.touched ? inr(state.feedback.budget) : 'Not set'}</output></div>
+    <input id="budget" type="range" min="200000" max="600000" step="25000" value="${val}" aria-label="Your budget">
+    <p class="budget-msg" id="budgetMsg">${esc(budgetMessage(q.p.total))}</p>
+    <div class="feedback-foot"><p class="hint">We will confirm the final price after site measurement.</p><button class="btn" type="button" data-act="send" id="sendBtn" ${state.sent && !state.dirty ? 'disabled' : ''}>${sendLabel()}</button></div>
+  </section>`;
+}
+function viewQuote(){
+  if(!state.lead) return `<div class="done"><h1 tabindex="-1">Your quote is not ready yet</h1><button class="btn" type="button" data-go="8">Add your details</button></div>`;
+  const q = quoteData();
+  const p = q.p;
+  const date = new Date(state.lead.at).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+  return `<div class="qdoc">
+    <div class="doc-top"><div><h1 tabindex="-1">Your wardrobe quote</h1><p class="quote-status ${state.lead.delivery || 'local'}">${esc(deliveryText())}</p></div>
+      <div class="doc-acts"><button class="btn" type="button" data-act="wa">Share on WhatsApp</button><button class="btn line" type="button" data-act="print">Save PDF</button><button class="btn line" type="button" data-act="edit">Edit choices</button></div>
+    </div>
+    <article class="paper">
+      <header class="paper-h"><div class="pbrand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#1C1B19"/><path d="M8 24V14l8-6 8 6v10" fill="none" stroke="#F4F0E9" stroke-width="2.4"/></svg><span><b>HOMESIC</b><small>Interiors &amp; Design Pvt Ltd</small></span></div><div class="pmeta"><span>Quote</span><b>${esc(state.lead.id)}</b><span>${date}</span></div></header>
+      <div class="pinfo">
+        <div><span>Prepared for</span><b>${esc(state.name)}</b><i>${esc(state.phone)}${state.city ? ' · ' + esc(state.city) : ''}</i></div>
+        <div><span>Wardrobe</span><b>${dims().l} × ${dims().h} ft</b><i>${round1(p.area)} sq ft carcass · ${p.doors} shutters</i></div>
+        <div><span>Specification</span><b>${esc(q.board.name)} · ${esc(q.finish.name)}</b><i>${esc(q.handle.name)} handles · ${esc(q.hinge.name)} hinges</i><i>${esc(q.light.name)} lighting</i></div>
+      </div>
+      <table class="items"><thead><tr><th>#</th><th>Description</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>
+        ${q.lines.map((l,k) => `<tr style="--i:${k}"><td>${k+1}</td><td>${esc(l.d)}</td><td class="n">${l.q}${l.u ? ' <small>'+esc(l.u)+'</small>' : ''}</td><td class="n">${inr(l.r)}</td><td class="n">${inr(l.a)}</td></tr>`).join('')}
+      </tbody></table>
+      <div class="ptotal"><span>Grand total</span><b>${inr(p.total)}</b></div>
+      <div class="terms"><p>Payment terms</p><div>${TERMS.map(([k,f],ti) => `<div><b>${f*100}%</b><span>${esc(k)}</span><i>${inr(ti===3 ? p.total - TERMS.slice(0,3).reduce((t,[,x])=>t+Math.round(p.total*x),0) : Math.round(p.total*f))}</i></div>`).join('')}</div></div>
+      <p class="pnote">10-year Homesic service warranty · brand warranty on materials. Final quote after site measurement and design.${state.plan ? ' Floor plan referenced: ' + esc(state.plan.name) + '.' : ''}</p>
+    </article>
+    ${feedbackHtml()}
+    <p class="doc-foot">Our designer will call you to book your free site visit. · <button class="linkbtn" type="button" data-act="reset">Start a new estimate</button></p>
+  </div>`;
+}
+function getLeads(){ try{ return JSON.parse(localStorage.getItem(LEADS) || '[]'); }catch(e){ return []; } }
+function saveLead(record){
+  const list = getLeads().filter(l => l.id !== record.id);
+  list.unshift(record);
+  localStorage.setItem(LEADS, JSON.stringify(list.slice(0,100)));
+}
+function viewLeads(){
+  const list = getLeads();
+  return `<div class="qdoc"><div class="doc-top"><div><h1 tabindex="-1">Saved wardrobe leads</h1><p class="hint">Stored in this browser only · ${list.length} total</p></div><div class="doc-acts"><a class="btn" href="?">Back to estimator</a>${list.length ? '<button class="btn line" type="button" data-act="clear-leads">Clear all</button>' : ''}</div></div>
+    <div class="paper">${list.length ? `<table class="items"><thead><tr><th>#</th><th>Client</th><th>Date</th><th class="n">Quote</th></tr></thead><tbody>${list.map((l,i) => `<tr><td>${i+1}</td><td><b>${esc(l.name)}</b><br><small>${esc(l.phone)}${l.city ? ' · '+esc(l.city) : ''}</small></td><td><small>${esc(new Date(l.at).toLocaleString('en-IN'))}</small></td><td class="n">${inr(l.total)}</td></tr>`).join('')}</tbody></table>` : '<p class="hint">No leads saved yet. Submit the details form to create one.</p>'}</div></div>`;
+}
+function drawLeads(){ document.body.classList.add('light','doc'); document.body.classList.remove('start'); $('dock').classList.add('gone'); stage.innerHTML = viewLeads(); }
+
+/* ============================================================
+   ACCESSORIES
+   ============================================================ */
+function viewAccessories(){
+  const p = price();
+  const d = p.doors;
+  const accTotal = p.chit + p.lock + p.rodAmt;
+  return `${headHtml({ title:'Add accessories', hint:'Optional. Chitkini and door lock are off by default. Set the hanger rods you need.' })}
+  <div class="acc-grid">
+    <button type="button" class="acc-card ${state.acc.chitkini ? 'on' : ''}" data-act="acc" data-id="chitkini" aria-pressed="${state.acc.chitkini}">
+      <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14M7 8v9h10V8M9 5h6"/></svg></span>
+      <h3>Chitkini</h3><p>10 inch and below. One per shutter.</p><span class="pr">${inr(RATES.chitkini)} each</span>
+      <span class="acc-row"><span class="lbl">${state.acc.chitkini ? 'Added' : 'Off'}</span><span class="toggle" aria-hidden="true" aria-pressed="${state.acc.chitkini}"></span></span>
+      <span class="acc-total">${d} shutters · ${inr(d * RATES.chitkini)}</span>
+    </button>
+    <button type="button" class="acc-card ${state.acc.lock ? 'on' : ''}" data-act="acc" data-id="lock" aria-pressed="${state.acc.lock}">
+      <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span>
+      <h3>Door lock</h3><p>One per shutter, for a private wardrobe.</p><span class="pr">${inr(RATES.lock)} each</span>
+      <span class="acc-row"><span class="lbl">${state.acc.lock ? 'Added' : 'Off'}</span><span class="toggle" aria-hidden="true" aria-pressed="${state.acc.lock}"></span></span>
+      <span class="acc-total">${d} shutters · ${inr(d * RATES.lock)}</span>
+    </button>
+    <div class="acc-card ${Number(state.acc.rods) > 0 ? 'on' : ''}">
+      <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 6v3M20 6v3M8 9v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9"/></svg></span>
+      <h3>Hanger rod</h3><p>With connector for longer spans. Add as many as you need.</p><span class="pr">${inr(RATES.rod)} each</span>
+      <div class="acc-row"><span class="lbl">Quantity</span><div class="qty"><button type="button" data-act="rod" data-d="-1" aria-label="Fewer hanger rods">−</button><span>${Number(state.acc.rods) || 0}</span><button type="button" data-act="rod" data-d="1" aria-label="More hanger rods">+</button></div></div>
+      <span class="acc-total">${Number(state.acc.rods) || 0} rods · ${inr(p.rodAmt)}</span>
+    </div>
+  </div>
+  <div class="sumbox"><span>Accessories subtotal</span><b>${inr(accTotal)}</b></div>
+  <div class="after"><button class="btn" type="button" data-go="8">${accTotal ? 'Continue →' : 'Skip →'}</button></div>`;
+}
+
+/* ============================================================
+   RENDER + NAVIGATION
+   ============================================================ */
+function draw(){
+  const step = STEPS[state.step];
+  document.body.classList.toggle('start', step.id === 'start');
+  document.body.classList.toggle('light', step.id === 'details' || step.id === 'quote');
+  document.body.classList.toggle('doc', step.id === 'quote');
+  stage.innerHTML = step.id === 'start' ? viewStart()
+    : step.id === 'size' ? viewSize()
+    : step.id === 'accessories' ? viewAccessories()
+    : step.id === 'details' ? viewDetails()
+    : step.id === 'quote' ? viewQuote()
+    : viewOptions(step);
+  updateSize();
+  updateBar();
+  const h = stage.querySelector('h1'); if(h) h.focus({ preventScroll:true });
+  save();
+}
+let busy = false;
+function transition(change, dir = 1){
+  if(busy) return;
+  busy = true;
+  stage.style.setProperty('--d', dir);
+  stage.classList.add('out');
+  setTimeout(() => {
+    change(); save(); draw();
+    stage.classList.remove('out'); stage.classList.add('in'); void stage.offsetWidth; stage.classList.remove('in');
+    busy = false;
+  }, 240);
+}
+function go(n){
+  n = Math.max(0, Math.min(LAST, n));
+  if(n > 1 && n < 8 && !sizeOk()) n = 1;
+  if(n === 9 && !state.lead) n = 8;
+  if(n !== state.step) transition(() => { state.step = n; }, n > state.step ? 1 : -1);
+}
+function updateBar(){
+  const i = state.step, p = price();
+  $('back').disabled = i <= 1;
+  $('total').textContent = sizeOk() ? inr(p.total) : '—';
+  $('estLbl').textContent = 'Wardrobe estimate';
+  $('dock').classList.toggle('gone', i === 0 || i >= 8);
+  $('dockStep').textContent = STEPS[i].eyebrow || '';
+  $('dots').innerHTML = STEPS.slice(1).map((_,k) => { const n = k+1; return `<i class="${n < i ? 'done' : n === i ? 'cur' : ''}"></i>`; }).join('');
+  $('dockMenu').innerHTML = STEPS.slice(1).map((st,k) => { const n = k+1; return `<button type="button" data-jump="${n}" class="${n === i ? 'cur' : complete(n) && n < i ? 'done' : ''}"><span class="n">${String(n).padStart(2,'0')}</span><span>${esc(st.eyebrow)}</span><em>${esc(chosen(st))}</em></button>`; }).join('');
+}
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e) {} }
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+stage.addEventListener('click', e => {
+  const opt = e.target.closest('[data-pick]');
+  if(opt){
+    if(busy) return;
+    const step = STEPS[state.step];
+    state[step.key] = opt.dataset.pick;
+    save(); go(state.step + 1); return;
+  }
+  const g = e.target.closest('[data-go]');
+  if(g && g.disabled) return;
+  if(g){ go(Number(g.dataset.go)); return; }
+  const bump = e.target.closest('[data-bump]');
+  if(bump){
+    const k = bump.dataset.bump, d = Number(bump.dataset.d);
+    state[k] = String(Math.max(0.5, half((Number(state[k]) || 0) + d)));
+    save(); updateSize(true); updateBar(); return;
+  }
+  const act = e.target.closest('[data-act]');
+  if(!act) return;
+  const a = act.dataset.act;
+  if(a === 'acc'){
+    const id = act.dataset.id;
+    state.acc[id] = !state.acc[id];
+    save(); draw(); return;
+  }
+  if(a === 'rod'){
+    const n = Math.max(0, (Number(state.acc.rods) || 0) + Number(act.dataset.d));
+    state.acc.rods = n; save(); draw(); return;
+  }
+  if(a === 'reaction'){
+    const r = act.dataset.reaction;
+    const idx = state.feedback.reactions.indexOf(r);
+    if(idx >= 0) state.feedback.reactions.splice(idx,1); else state.feedback.reactions.push(r);
+    if(state.sent) state.dirty = true;
+    save(); draw(); return;
+  }
+  if(a === 'wa') whatsapp();
+  else if(a === 'print') window.print();
+  else if(a === 'send') sendLead();
+  else if(a === 'reset'){ if(planUrl) URL.revokeObjectURL(planUrl); planUrl = ''; transition(() => { state = fresh(); }, -1); }
+  else if(a === 'back') go(state.step - 1);
+  else if(a === 'edit') go(1);
+  else if(a === 'pick-plan') $('planInput').click();
+  else if(a === 'remove-plan'){ if(planUrl) URL.revokeObjectURL(planUrl); planUrl = ''; state.plan = null; state.planError = ''; draw(); }
+  else if(a === 'clear-leads'){ if(confirm('Clear all saved leads on this device?')){ localStorage.removeItem(LEADS); drawLeads(); } }
+});
+stage.addEventListener('input', e => {
+  const k = e.target.dataset.dim;
+  if(k){ state[k] = e.target.value; save(); updateSize(); updateBar(); }
+  if(['name','phone','email','city'].includes(e.target.name)){ state[e.target.name] = e.target.value; save(); }
+  if(e.target.id === 'budget'){
+    state.feedback.budget = Number(e.target.value); state.feedback.touched = true;
+    if(state.sent) state.dirty = true;
+    save(); syncFeedback();
+  }
+});
+stage.addEventListener('change', e => {
+  if(e.target.dataset.dim){ const k = e.target.dataset.dim; state[k] = String(half(e.target.value)); save(); updateSize(true); updateBar(); }
+  if(e.target.id !== 'planInput') return;
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  const ok = /^(application\/pdf|image\/(jpeg|png))$/.test(f.type) || /\.(pdf|jpe?g|png)$/i.test(f.name);
+  if(!ok){ state.planError = 'Use a PDF, JPG or PNG.'; e.target.value = ''; draw(); return; }
+  if(f.size > 10*1024*1024){ state.planError = 'Keep the plan under 10 MB.'; e.target.value = ''; draw(); return; }
+  if(planUrl) URL.revokeObjectURL(planUrl);
+  planUrl = URL.createObjectURL(f);
+  state.plan = { name:f.name, type:f.type || (/\.pdf$/i.test(f.name) ? 'application/pdf' : 'image/jpeg'), size:f.size };
+  state.planError = ''; e.target.value = ''; draw();
+});
+stage.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.dataset.dim && sizeOk()) go(2); });
+stage.addEventListener('submit', e => {
+  e.preventDefault();
+  if(!e.target.matches('#lead')) return;
+  const okName = state.name.trim().length > 1;
+  const digits = state.phone.replace(/\D/g,'');
+  const okPhone = digits.length >= 10 && digits.length <= 13;
+  const okCity = state.city.trim().length > 1;
+  const email = state.email.trim();
+  const okEmail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  $('en').textContent = okName ? '' : 'Please add your name.';
+  $('ep').textContent = okPhone ? '' : 'Enter a 10-digit mobile number.';
+  $('ee').textContent = okEmail ? '' : 'Enter a valid email or leave it blank.';
+  $('ec').textContent = okCity ? '' : 'Please add your city.';
+  if(!okName || !okPhone || !okCity || !okEmail) return;
+  state.lead = { id:'HS-' + Date.now().toString(36).toUpperCase(), at:new Date().toISOString(), delivery:'local', record:null };
+  state.sent = false; state.dirty = false;
+  transition(() => { state.step = LAST; }, 1);
+});
+$('back').addEventListener('click', () => go(state.step - 1));
+const dock = $('dock');
+$('dockCur').addEventListener('click', () => { const open = dock.classList.toggle('open'); $('dockCur').setAttribute('aria-expanded', open); });
+$('dockMenu').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if(!b) return; dock.classList.remove('open'); go(Number(b.dataset.jump)); });
+document.addEventListener('click', e => { if(!dock.contains(e.target)) dock.classList.remove('open'); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') dock.classList.remove('open'); });
+$('home').addEventListener('click', e => { e.preventDefault(); go(0); });
+
+function syncFeedback(){
+  const q = quoteData();
+  const out = $('budgetOut'), msg = $('budgetMsg'), btn = $('sendBtn');
+  if(out) out.textContent = state.feedback.touched ? inr(state.feedback.budget) : 'Not set';
+  if(msg) msg.textContent = budgetMessage(q.p.total);
+  if(btn){ btn.textContent = sendLabel(); btn.disabled = state.sent && !state.dirty; }
+  document.querySelectorAll('[data-reaction]').forEach(b => b.setAttribute('aria-pressed', state.feedback.reactions.includes(b.dataset.reaction)));
+}
+
+/* ============================================================
+   LEAD DELIVERY
+   ============================================================ */
+function buildRecord(){
+  const q = quoteData();
+  return {
+    quote_id: state.lead.id,
+    id: state.lead.id, at: state.lead.at,
+    name: state.name.trim(), phone: state.phone.trim(), email: state.email.trim(), city: state.city.trim(),
+    plan: state.plan || null, plan_name: state.plan ? state.plan.name : '', total: q.p.total,
+    length: dims().l, height: dims().h,
+    board: q.board.name, finish: q.finish.name, handles: q.handle.name,
+    hinge_function: q.hinge.name, lighting: q.light.name,
+    chitkini: state.acc.chitkini ? 'yes' : 'no', door_lock: state.acc.lock ? 'yes' : 'no',
+    hanger_rods: Number(state.acc.rods) || 0,
+    breakdown: [
+      `Carcass ${inr(q.p.wood)}`, `Lighting ${inr(q.p.light)}`, `PVC ${inr(q.p.legAmt + q.p.skirtAmt)}`,
+      `Handles ${inr(q.p.handle)}`, `Hinges ${inr(q.p.hinge)}`,
+      `Accessories ${inr(q.p.chit + q.p.lock + q.p.rodAmt)}`, `Design ${inr(q.p.design)}`, `Total ${inr(q.p.total)}`
+    ].join(' · '),
+    line_items: q.lines.map(l => `${l.d} — ${l.q}${l.u ? ' '+l.u : ''} — ${inr(l.a)}`).join('\n')
+  };
+}
+async function sendLead(){
+  if(!state.lead || (state.sent && !state.dirty)) return;
+  const mode = state.sent ? 'updated feedback' : 'customer pressed send';
+  const record = buildRecord();
+  record.reactions = state.feedback.reactions.join(', ');
+  record.budget = state.feedback.touched ? state.feedback.budget : '';
+  record.budget_touched = state.feedback.touched ? 'yes' : 'no';
+  record.delivery_mode = mode;
+  record.feedback_at = new Date().toISOString();
+  state.lead.record = record;
+  saveLead(record);
+  state.lead.delivery = CONFIG.leadEndpoint ? 'sending' : 'local';
+  save(); draw();
+  if(!CONFIG.leadEndpoint){ state.sent = true; state.dirty = false; save(); draw(); return; }
+  try {
+    const r = await fetch(CONFIG.leadEndpoint, { method:'POST', body:JSON.stringify({ token:CONFIG.leadToken, ...record }) });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json().catch(() => ({}));
+    if(j && j.ok === false) throw new Error('rejected');
+    state.lead.delivery = 'sent'; state.sent = true; state.dirty = false;
+  } catch(err){
+    state.lead.delivery = 'failed'; state.sent = false;
+  }
+  save(); draw();
+}
+function whatsapp(){
+  const q = quoteData(); const d = dims();
+  const text = ['Hi Homesic, I would like a quote for my wardrobe.',
+    'Ref: ' + (state.lead ? state.lead.id : '—'),
+    'Name: ' + state.name + (state.city ? ' · ' + state.city : ''),
+    `${d.l} × ${d.h} ft · ${q.board.name} · ${q.finish.name}`,
+    ...q.lines.map(l => l.d + ': ' + l.q + (l.u ? ' ' + l.u : '') + ' × ' + inr(l.r) + ' = ' + inr(l.a)),
+    'Grand total: ' + inr(q.p.total)].join('\n');
+  window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+}
+
+if(/[?&]leads=1/.test(location.search)) drawLeads();
+else draw();
+
+</script>
+</body>
+</html>
