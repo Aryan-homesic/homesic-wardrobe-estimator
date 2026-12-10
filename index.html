@@ -975,7 +975,7 @@ function buildRecord(){
     length: dims().l, height: dims().h,
     board: q.board.name, finish: q.finish.name, handles: q.handle.name,
     hinge_function: q.hinge.name, lighting: q.light.name,
-    chitkini: state.acc.chitkini ? 'yes' : 'no', door_lock: state.acc.lock ? 'yes' : 'no',
+    chitkini: state.acc.chitkini ? q.p.doors : 0, door_lock: state.acc.lock ? q.p.doors : 0,
     hanger_rods: Number(state.acc.rods) || 0,
     breakdown: [
       `Carcass ${inr(q.p.wood)}`, `Lighting ${inr(q.p.light)}`, `PVC ${inr(q.p.legAmt + q.p.skirtAmt)}`,
