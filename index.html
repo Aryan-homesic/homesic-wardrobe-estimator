@@ -1925,6 +1925,7 @@ function buildRecord(){
     hinge_function: q.hinge.name, lighting: q.light.name,
     chitkini: state.acc.chitOn ? state.acc.chitkini : 0, door_lock: state.acc.lockOn ? state.acc.lock : 0,
     hanger_rods: Number(state.acc.rods) || 0,
+    meeting: state.meet ? { ...state.meet } : null,
     breakdown: [
       `Carcass ${inr(q.p.wood)}`, `Lighting ${inr(q.p.light)}`, `PVC ${inr(q.p.legAmt + q.p.skirtAmt)}`,
       `Handles ${inr(q.p.handle)}`, `Hinges ${inr(q.p.hinge)}`,
