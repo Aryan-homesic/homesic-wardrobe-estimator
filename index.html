@@ -1322,9 +1322,9 @@ const RATES = {
   leg:50, skirting:3000, chitkini:600, lock:700, rod:3000,
   design:0.05
 };
-const TERMS = [['Booking', .10], ['Production', .40], ['Before shutters & hardware', .45], ['Handover', .05]];
+const TERMS = [['Booking', .10], ['Production', .50], ['Before shutters & hardware', .35], ['Handover', .05]];
 const A = 'assets/';
-const STORE = 'homesic.wardrobe.v1';
+const STORE = 'homesic.wardrobe.v2';
 const LEADS = 'homesic.wardrobe.leads.v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1680,6 +1680,7 @@ function viewAccessories(){
    RENDER + NAVIGATION
    ============================================================ */
 function draw(){
+  if(!STEPS[state.step]) state.step = 0;
   const step = STEPS[state.step];
   document.body.classList.toggle('start', step.id === 'start');
   document.body.classList.toggle('light', step.id === 'details' || step.id === 'quote');

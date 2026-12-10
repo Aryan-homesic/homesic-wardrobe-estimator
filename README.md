@@ -76,7 +76,7 @@ Open `?leads=1` on the same device to view them.
 - Hanger rods start at 0 and have no maximum.
 - Lighting is fixed at ₹10,000 / ₹20,000 / ₹30,000.
 - No glass, drawers, depth or breadth anywhere.
-- Quote includes four payment stages: 10% / 40% / 45% / 5%.
+- Quote includes four payment stages: 10% / 50% / 35% / 5%.
 - Quote and feedback print without the feedback block; one A4 page for the standard quote.
 
 ## Rate card
