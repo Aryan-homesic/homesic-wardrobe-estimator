@@ -1249,6 +1249,7 @@ html body .photo-view .pv-close{position:absolute;top:calc(14px + env(safe-area-
 @media(max-width:640px){.acc-grid{grid-template-columns:1fr}.acc-card{min-height:0}}
 @media print{.fb,.doc-top,.doc-foot{display:none!important}.qcard{border:0;box-shadow:none;padding:0}.qc-dl{display:none!important}.qc-pay{break-inside:avoid}.qc-bill li{break-inside:avoid}}
 
+.acc-card{display:flex;flex-direction:column;gap:8px;padding:14px;background:#fff;border:1px solid var(--line2);border-radius:16px}.acc-card.on{border-color:var(--accent);background:var(--accent-bg)}.acc-pick{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:0;color:var(--ink);font:inherit}.acc-pick.static{cursor:default}.acc-ico img{width:52px;height:52px;object-fit:cover;border-radius:10px;border:1px solid var(--line2)}.acc-copy h3{font-family:var(--serif);font-size:18px;margin:0 0 2px;font-weight:500}.acc-copy p{font-size:11.5px;line-height:1.35;color:var(--muted);margin:0}.acc-copy .pr{font-size:12px;color:var(--accent-d);font-weight:600}.acc-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.acc-row .lbl{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}.acc-total{font-size:12px;color:var(--ink2)}@media(max-width:640px){.acc-grid{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -1348,15 +1349,20 @@ const FINISHES = [
   { id:'rattan', name:'Rattan', ds:'Woven texture', img:'finishes/rattan.jpg' }
 ];
 const HANDLES = [
-  { id:'profile', name:'Profile', ds:'Slim aluminium edge', img:'profile-handle.jpg', tag:'Popular' },
+  { id:'profile', name:'Profile', ds:'Slim aluminium edge', img:'handles/profile.jpg', tag:'Popular' },
   { id:'bar', name:'Bar pull', ds:'Slim metal bar handle', img:'handles/bar.jpg' },
-  { id:'groove', name:'Groove', ds:'Recessed finger pull', img:'groove-handle.jpg' },
+  { id:'groove', name:'Groove', ds:'Recessed finger pull', img:'handles/groove.jpg' },
   { id:'knob', name:'Knob', ds:'Round decorative knob', img:'handles/knob.jpg' }
 ];
 const HINGES = [
   { id:'standard', name:'Standard', ds:'Everyday hinge', img:'hardware-standard.jpg' },
   { id:'soft', name:'Soft-close', ds:'No slamming', img:'hardware-soft-close.jpg', tag:'Popular' },
   { id:'push', name:'Push-to-open', ds:'Handle-free fronts', img:'hardware-push-open.jpg' }
+];
+const HINGE_BRANDS = [
+  { id:'hettich', name:'Hettich', ds:'German-engineered precision', img:'hardware-hettich.jpg', tag:'Popular' },
+  { id:'moda', name:'Moda', ds:'Clip-on, widely stocked', img:'hardware-moda.jpg' },
+  { id:'dorset', name:'Dorset', ds:'Value hardware, soft-close', img:'hardware-dorset.jpg' }
 ];
 const LIGHTING = [
   { id:'standard', name:'Standard', ds:'One light per wardrobe', img:'lighting-internal.jpg', tag:'Popular' },
@@ -1366,9 +1372,9 @@ const LIGHTING = [
 const DEFAULTS = { board:'hdhmr', finish:'laminate', handle:'profile', hinge:'soft', lighting:'standard', acc:{ chitkini:false, lock:false, rods:0 } };
 
 const fresh = () => ({
-  step:0, l:'', h:'',
-  board:'', finish:'', handle:'', hinge:'', lighting:'',
-  acc:{ chitkini:false, lock:false, rods:0 },
+  step:0, l:'6', h:'7',
+  board:'', finish:'', handle:'', hinge:'', hingeBrand:'', lighting:'',
+  acc:{ chitkini:3, lock:3, rods:0, chitOn:false, lockOn:false },
   name:'', phone:'', email:'', city:'', plan:null, planError:'',
   lead:null, feedback:{ reactions:[], budget:null, touched:false },
   sent:false, dirty:false
@@ -1380,8 +1386,11 @@ try {
     state = Object.assign(state, saved);
     state.acc = Object.assign({ chitkini:false, lock:false, rods:0 }, saved.acc || {});
     state.feedback = Object.assign({ reactions:[], budget:null, touched:false }, saved.feedback || {});
+    state.acc = Object.assign({ chitkini:3, lock:3, rods:0, chitOn:false, lockOn:false }, state.acc || {});
   }
 } catch(e) {}
+if(!(Number(state.l)>0)) state.l='6';
+if(!(Number(state.h)>0)) state.h='7';
 state.step = Math.max(0, Math.min(9, Number(state.step) || 0));
 let planUrl = '';
 
@@ -1404,8 +1413,8 @@ function price(s = state){
   const light = RATES.lighting[s.lighting || 'standard'];
   const legAmt = legs * RATES.leg;
   const skirtAmt = skirting * RATES.skirting;
-  const chit = s.acc && s.acc.chitkini ? doors * RATES.chitkini : 0;
-  const lock = s.acc && s.acc.lock ? doors * RATES.lock : 0;
+  const chit = s.acc && s.acc.chitOn ? Math.max(0,Number(s.acc.chitkini)||0) * RATES.chitkini : 0;
+  const lock = s.acc && s.acc.lockOn ? Math.max(0,Number(s.acc.lock)||0) * RATES.lock : 0;
   const rods = s.acc ? Number(s.acc.rods) || 0 : 0;
   const rodAmt = rods * RATES.rod;
   const subtotal = wood + light + legAmt + skirtAmt + handle + hinge + chit + lock + rodAmt;
@@ -1423,7 +1432,7 @@ const STEPS = [
   { id:'size', eyebrow:'Size', title:'How big is the wardrobe?' },
   { id:'build', eyebrow:'Build', title:'Board and finish', hint:'One rate per sq ft covers both.' },
   { id:'handle', key:'handle', square:true, eyebrow:'Handles', title:'Choose the handles', opts:HANDLES, hint:'How you open the doors.' },
-  { id:'hinge', key:'hinge', square:true, eyebrow:'Hinges', title:'Choose the hinge', opts:HINGES, hint:'Two hinges per shutter.' },
+  { id:'hinge', eyebrow:'Hinges', title:'Hinge brand and function', hint:'Two hinges per shutter. Brand does not change the price.' },
   { id:'lighting', key:'lighting', square:true, eyebrow:'Lighting', title:'Choose the lighting', opts:LIGHTING, hint:'One price per wardrobe.' },
   { id:'accessories', eyebrow:'Accessories', title:'Add accessories', hint:'Optional. Chitkini and door lock are off by default. Set the hanger rods you need.' },
   { id:'details', eyebrow:'Details' },
@@ -1443,10 +1452,11 @@ const complete = i => {
 function chosen(st){
   if(st.id === 'size') return sizeOk() ? `${dims().l} × ${dims().h} ft` : '';
   if(st.id === 'build') return state.board && state.finish ? byId(BOARDS,state.board).name + ' + ' + byId(FINISHES,state.finish).name : '';
+  if(st.id === 'hinge'){ const b=byId(HINGE_BRANDS,state.hingeBrand); const f=byId(HINGES,state.hinge); return b && f ? b.name + ' · ' + f.name : ''; }
   if(st.id === 'details') return state.lead ? state.name : '';
   if(st.id === 'quote') return '';
   if(st.id === 'accessories') {
-    const n = (Number(state.acc.rods) || 0) + (state.acc.chitkini ? 1 : 0) + (state.acc.lock ? 1 : 0);
+    const n = (Number(state.acc.rods) || 0) + (state.acc.chitOn ? 1 : 0) + (state.acc.lockOn ? 1 : 0);
     return n ? n + ' selected' : '';
   }
   if(st.key){ const o = byId(st.opts, state[st.key]); return o ? o.name : ''; }
@@ -1487,6 +1497,11 @@ function viewBuild(step){
     <div class="bhead">Finish <span>tap a finish to select it</span></div>
     <div class="fgrid" role="group" aria-label="Finish">${fgrid}</div>`;
 }
+function viewHinges(step){
+  const brandTiles = HINGE_BRANDS.map(o => `<button type="button" class="fcard${state.hingeBrand===o.id?' on':''}" data-hbrand="${o.id}" aria-pressed="${state.hingeBrand===o.id}"><span class="fimg"><img src="${A}${o.img}" alt=""><span class="tick" aria-hidden="true">✓</span></span><span class="fmeta"><span class="fname">${esc(o.name)}</span><span class="frate">${esc(o.ds)}</span></span></button>`).join('');
+  const fnTiles = HINGES.map(o => `<button type="button" class="fcard${state.hinge===o.id?' on':''}" data-hfn="${o.id}" aria-pressed="${state.hinge===o.id}"><span class="fimg"><img src="${A}${o.img}" alt=""><span class="tick" aria-hidden="true">✓</span></span><span class="fmeta"><span class="fname">${esc(o.name)}</span><span class="frate">${inr(RATES.hinge[o.id])} / hinge</span></span></button>`).join('');
+  return `${headHtml(step)}<div class="sec-head"><span>Brand</span></div><div class="tgrid">${brandTiles}</div><div class="sec-head"><span>Function</span></div><div class="tgrid">${fnTiles}</div>`;
+}
 function viewOptions(step){
   if(step.square){
     const tiles = step.opts.map(o => `<button type="button" class="fcard${state[step.key]===o.id?' on':''}" data-pick="${o.id}" aria-pressed="${state[step.key]===o.id}" aria-label="${esc(o.name)}, ${esc(optLabel(step,o))}">
@@ -1509,7 +1524,7 @@ function viewStart(){
 function viewSize(){
   return `<div class="sizewrap">
     ${headHtml({ title:'How big is the wardrobe?' }, `<button class="btn" type="button" id="sizeGo" data-go="2" ${sizeOk() ? '' : 'disabled'}>See my price →</button>`)}
-    <div class="sizecard">
+    <div class="size-hero"><img src="assets/wardrobe-size.png" alt="Hinged wardrobe with length and height dimensions"></div><div class="sizecard">
       <div class="dim"><label for="dl">Length</label><div class="stepper"><button type="button" data-bump="l" data-d="-0.5" aria-label="Less length">−</button><input id="dl" data-dim="l" type="number" inputmode="decimal" min="0.5" step="0.5" placeholder="6" value="${esc(state.l)}"><span>ft</span><button type="button" data-bump="l" data-d="0.5" aria-label="More length">+</button></div></div>
       <div class="dim"><label for="dh">Height</label><div class="stepper"><button type="button" data-bump="h" data-d="-0.5" aria-label="Less height">−</button><input id="dh" data-dim="h" type="number" inputmode="decimal" min="0.5" step="0.5" placeholder="7" value="${esc(state.h)}"><span>ft</span><button type="button" data-bump="h" data-d="0.5" aria-label="More height">+</button></div></div>
       <div class="sizefoot"><p id="rRun"></p></div>
@@ -1555,6 +1570,7 @@ function quoteData(){
   const finish = byId(FINISHES,state.finish) || FINISHES[0];
   const handle = byId(HANDLES,state.handle) || HANDLES[0];
   const hinge = byId(HINGES,state.hinge) || HINGES[1];
+  const hingeBrand = byId(HINGE_BRANDS,state.hingeBrand) || HINGE_BRANDS[0];
   const light = byId(LIGHTING,state.lighting) || LIGHTING[0];
   const lines = [];
   lines.push({ d:`Carcass · ${board.name} with ${finish.name.toLowerCase()} finish`, q:p.area, u:'sq ft', r:p.wr, a:p.wood });
@@ -1562,11 +1578,11 @@ function quoteData(){
   lines.push({ d:`PVC legs (${p.legs}) + skirting (${p.skirting} strip${p.skirting === 1 ? '' : 's'})`, q:1, u:'set', r:p.legAmt + p.skirtAmt, a:p.legAmt + p.skirtAmt });
   lines.push({ d:`${handle.name} handles`, q:p.doors, u:'shutters', r:RATES.handle[handle.id], a:p.handle });
   lines.push({ d:`Hinges · ${hinge.name}`, q:p.doors * 2, u:'hinges', r:RATES.hinge[hinge.id], a:p.hinge });
-  if(state.acc.chitkini) lines.push({ d:'Chitkini (10 inch and below)', q:p.doors, u:'shutters', r:RATES.chitkini, a:p.chit });
-  if(state.acc.lock) lines.push({ d:'Door lock', q:p.doors, u:'shutters', r:RATES.lock, a:p.lock });
+  if(state.acc.chitOn) lines.push({ d:'Chitkini (10 inch and below)', q:state.acc.chitkini, u:'nos', r:RATES.chitkini, a:p.chit });
+  if(state.acc.lockOn) lines.push({ d:'Door lock', q:state.acc.lock, u:'nos', r:RATES.lock, a:p.lock });
   if(p.rods > 0) lines.push({ d:'Hanger rod with connector', q:p.rods, u:p.rods === 1 ? 'rod' : 'rods', r:RATES.rod, a:p.rodAmt });
   lines.push({ d:'Design charge (5%)', q:1, u:'', r:p.design, a:p.design });
-  return { p, board, finish, handle, hinge, light, lines };
+  return { p, board, finish, handle, hinge, hingeBrand, light, lines };
 }
 function deliveryText(){
   const d = state.lead && state.lead.delivery;
@@ -1611,9 +1627,9 @@ function viewQuote(){
     ['Wardrobe', `${dims().l} × ${dims().h} ft`],
     ['Board and finish', `${q.board.name} + ${q.finish.name}`],
     ['Handles', q.handle.name],
-    ['Hinges', q.hinge.name],
+    ['Hinges', q.hingeBrand.name + ' · ' + q.hinge.name],
     ['Lighting', q.light.name],
-    ['Accessories', [state.acc.chitkini?'Chitkini':null,state.acc.lock?'Door lock':null,Number(state.acc.rods)>0?state.acc.rods+' hanger rod'+(state.acc.rods===1?'':'s'):null].filter(Boolean).join(', ') || 'None']
+    ['Accessories', [state.acc.chitOn?state.acc.chitkini+' chitkini':null,state.acc.lockOn?state.acc.lock+' door locks':null,Number(state.acc.rods)>0?state.acc.rods+' hanger rod'+(state.acc.rods===1?'':'s'):null].filter(Boolean).join(', ') || 'None']
   ];
   const rows = q.lines.map(l => ({label:l.d, detail:`${l.q}${l.u ? ' '+l.u : ''} × ${inr(l.r)}`, amount:l.a}));
   return `<div class="qdoc">
@@ -1649,36 +1665,32 @@ function drawLeads(){ document.body.classList.add('light','doc'); document.body.
    ============================================================ */
 function viewAccessories(){
   const p = price();
-  const d = p.doors;
-  const accTotal = p.chit + p.lock + p.rodAmt;
-  return `${headHtml({ title:'Add accessories', hint:'Optional. Chitkini and door lock are off by default. Set the hanger rods you need.' })}
+  const d = p.doors || 3;
+  if(!state.acc.chitTouched) state.acc.chitkini = d;
+  if(!state.acc.lockTouched) state.acc.lock = d;
+  const accTotal = (state.acc.chitOn ? state.acc.chitkini * RATES.chitkini : 0) + (state.acc.lockOn ? state.acc.lock * RATES.lock : 0) + (Number(state.acc.rods)||0)*RATES.rod;
+  const row = (id,title,copy,rate,qty,on,img) => `<div class="acc-card ${on?'on':''}">
+    <button type="button" class="acc-pick" data-act="acc" data-id="${id}" aria-pressed="${on}">
+      <span class="acc-ico"><img src="${A}${img}" alt=""></span>
+      <span class="acc-copy"><h3>${title}</h3><p>${copy}</p><span class="pr">${inr(rate)} each</span></span>
+      <span class="toggle" aria-hidden="true" aria-pressed="${on}"></span>
+    </button>
+    <div class="acc-row"><span class="lbl">Quantity</span><div class="qty"><button type="button" data-act="accqty" data-id="${id}" data-d="-1" aria-label="Fewer ${title}">−</button><span>${qty}</span><button type="button" data-act="accqty" data-id="${id}" data-d="1" aria-label="More ${title}">+</button></div></div>
+    <span class="acc-total">${qty} × ${inr(rate)} · ${inr(qty*rate)}</span>
+  </div>`;
+  return `${headHtml({ title:'Add accessories', hint:'Optional. Chitkini and door lock are off by default. Quantities start at the calculated shutter count.' })}
   <div class="acc-grid">
-    <button type="button" class="acc-card ${state.acc.chitkini ? 'on' : ''}" data-act="acc" data-id="chitkini" aria-pressed="${state.acc.chitkini}">
-      <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14M7 8v9h10V8M9 5h6"/></svg></span>
-      <h3>Chitkini</h3><p>10 inch and below. One per shutter.</p><span class="pr">${inr(RATES.chitkini)} each</span>
-      <span class="acc-row"><span class="lbl">${state.acc.chitkini ? 'Added' : 'Off'}</span><span class="toggle" aria-hidden="true" aria-pressed="${state.acc.chitkini}"></span></span>
-      <span class="acc-total">${d} shutters · ${inr(d * RATES.chitkini)}</span>
-    </button>
-    <button type="button" class="acc-card ${state.acc.lock ? 'on' : ''}" data-act="acc" data-id="lock" aria-pressed="${state.acc.lock}">
-      <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span>
-      <h3>Door lock</h3><p>One per shutter, for a private wardrobe.</p><span class="pr">${inr(RATES.lock)} each</span>
-      <span class="acc-row"><span class="lbl">${state.acc.lock ? 'Added' : 'Off'}</span><span class="toggle" aria-hidden="true" aria-pressed="${state.acc.lock}"></span></span>
-      <span class="acc-total">${d} shutters · ${inr(d * RATES.lock)}</span>
-    </button>
-    <div class="acc-card ${Number(state.acc.rods) > 0 ? 'on' : ''}">
-      <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 6v3M20 6v3M8 9v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9"/></svg></span>
-      <h3>Hanger rod</h3><p>With connector for longer spans. Add as many as you need.</p><span class="pr">${inr(RATES.rod)} each</span>
-      <div class="acc-row"><span class="lbl">Quantity</span><div class="qty"><button type="button" data-act="rod" data-d="-1" aria-label="Fewer hanger rods">−</button><span>${Number(state.acc.rods) || 0}</span><button type="button" data-act="rod" data-d="1" aria-label="More hanger rods">+</button></div></div>
-      <span class="acc-total">${Number(state.acc.rods) || 0} rods · ${inr(p.rodAmt)}</span>
+    ${row('chitkini','Chitkini','10 inch and below. One per shutter by default.',RATES.chitkini,state.acc.chitkini,state.acc.chitOn,'accessories/chitkini.jpg')}
+    ${row('lock','Door lock','One per shutter by default. Change the quantity if you need fewer.',RATES.lock,state.acc.lock,state.acc.lockOn,'accessories/lock.jpg')}
+    <div class="acc-card ${Number(state.acc.rods)>0?'on':''}">
+      <div class="acc-pick static"><span class="acc-ico"><img src="${A}accessories/hanger-rod.jpg" alt=""></span><span class="acc-copy"><h3>Hanger rod</h3><p>With connector for longer spans. Add as many as you need.</p><span class="pr">${inr(RATES.rod)} each</span></span></div>
+      <div class="acc-row"><span class="lbl">Quantity</span><div class="qty"><button type="button" data-act="rod" data-d="-1" aria-label="Fewer hanger rods">−</button><span>${Number(state.acc.rods)||0}</span><button type="button" data-act="rod" data-d="1" aria-label="More hanger rods">+</button></div></div>
+      <span class="acc-total">${Number(state.acc.rods)||0} rods · ${inr((Number(state.acc.rods)||0)*RATES.rod)}</span>
     </div>
   </div>
   <div class="sumbox"><span>Accessories subtotal</span><b>${inr(accTotal)}</b></div>
-  <div class="after"><button class="btn" type="button" data-go="7">${accTotal ? 'Continue →' : 'Skip →'}</button></div>`;
+  <div class="after"><button class="btn" type="button" data-go="7">${accTotal?'Continue →':'Skip →'}</button></div>`;
 }
-
-/* ============================================================
-   RENDER + NAVIGATION
-   ============================================================ */
 function draw(){
   if(!STEPS[state.step]) state.step = 0;
   const step = STEPS[state.step];
@@ -1688,6 +1700,7 @@ function draw(){
   stage.innerHTML = step.id === 'start' ? viewStart()
     : step.id === 'size' ? viewSize()
     : step.id === 'build' ? viewBuild(step)
+    : step.id === 'hinge' ? viewHinges(step)
     : step.id === 'accessories' ? viewAccessories()
     : step.id === 'details' ? viewDetails()
     : step.id === 'quote' ? viewQuote()
@@ -1732,6 +1745,10 @@ function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } cat
    EVENTS
    ============================================================ */
 stage.addEventListener('click', e => {
+  const hb = e.target.closest('[data-hbrand]');
+  if(hb){ state.hingeBrand = hb.dataset.hbrand; save(); draw(); return; }
+  const hf = e.target.closest('[data-hfn]');
+  if(hf){ state.hinge = hf.dataset.hfn; save(); draw(); return; }
   const b = e.target.closest('[data-board]');
   if(b){ state.board = b.dataset.board; save(); draw(); return; }
   const f = e.target.closest('[data-finish]');
@@ -1757,7 +1774,14 @@ stage.addEventListener('click', e => {
   const a = act.dataset.act;
   if(a === 'acc'){
     const id = act.dataset.id;
-    state.acc[id] = !state.acc[id];
+    if(id==='chitkini') state.acc.chitOn = !state.acc.chitOn;
+    if(id==='lock') state.acc.lockOn = !state.acc.lockOn;
+    save(); draw(); return;
+  }
+  if(a === 'accqty'){
+    const id=act.dataset.id, d=Number(act.dataset.d);
+    if(id==='chitkini'){ state.acc.chitkini=Math.max(0,(Number(state.acc.chitkini)||0)+d); state.acc.chitTouched=true; }
+    if(id==='lock'){ state.acc.lock=Math.max(0,(Number(state.acc.lock)||0)+d); state.acc.lockTouched=true; }
     save(); draw(); return;
   }
   if(a === 'rod'){
@@ -1852,7 +1876,7 @@ function buildRecord(){
     length: dims().l, height: dims().h,
     board: q.board.name, finish: q.finish.name, handles: q.handle.name,
     hinge_function: q.hinge.name, lighting: q.light.name,
-    chitkini: state.acc.chitkini ? q.p.doors : 0, door_lock: state.acc.lock ? q.p.doors : 0,
+    chitkini: state.acc.chitOn ? state.acc.chitkini : 0, door_lock: state.acc.lockOn ? state.acc.lock : 0,
     hanger_rods: Number(state.acc.rods) || 0,
     breakdown: [
       `Carcass ${inr(q.p.wood)}`, `Lighting ${inr(q.p.light)}`, `PVC ${inr(q.p.legAmt + q.p.skirtAmt)}`,
